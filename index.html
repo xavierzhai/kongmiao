@@ -110,13 +110,14 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
 .dcin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:10px;margin-top:8px;align-items:start}.dside{display:grid;gap:12px}.dcin .cell{grid-template-columns:1.6em minmax(0,1fr)}.cells.row .cell input{font-size:14px;padding:4px 6px}
 .eplan textarea{min-height:120px}
 @media(max-width:760px){.eplan{grid-template-columns:1fr 1fr;grid-template-areas:"cs cs" "cw ce" "dc dc" "ww ew" "jx xx"}.dcin{grid-template-columns:1fr 1fr}.dmid{grid-column:1/-1;order:-1}.cells.row{grid-template-columns:1fr}.cells.row .cell{grid-template-columns:3em minmax(0,1fr)}.cells.row .no{text-align:right}.cell{grid-template-columns:2.2em minmax(0,1fr)}}
+.pq-row{display:flex;flex-wrap:wrap;gap:6px 18px}.pq-cell{min-width:6.5em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header><div class="wrap"><h1>孔廟神位比對</h1><p>以一座孔廟為基準，逐位比對另一座孔廟的神位配置。</p></div></header>
 <nav class="nav" aria-label="頁面"><div class="wrap navin">
-<a href="#compare" data-p="compare">神位比對</a><a href="#plaques" data-p="plaques">匾額比對</a><a href="#people" data-p="people">人物生平</a><a href="#chron" data-p="chron">入祀年表</a><a href="#ban" data-p="ban">罷祀專區</a><a href="#dir" data-p="dir">孔廟名錄</a><a href="#edit" data-p="edit">編輯資料</a><a href="#account" data-p="account" id="navAcct">登入</a>
+<a href="#compare" data-p="compare">神位比對</a><a href="#plaques" data-p="plaques">匾額比對</a><a href="#people" data-p="people">人物生平</a><a href="#chron" data-p="chron">入祀年表</a><a href="#ban" data-p="ban">罷祀專區</a><a href="#dir" data-p="dir">孔廟名錄</a><a href="#hist" data-p="hist">孔廟建構史</a><a href="#edit" data-p="edit">編輯資料</a><a href="#account" data-p="account" id="navAcct">登入</a>
 </div></nav>
 
 <section class="band" data-page="compare"><div class="wrap">
@@ -163,8 +164,8 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
       五、特徵寫底色、字色、落款、鈐印、框飾等，例如「黑底金字，鈐『榮典之璽』國璽」。</p>
       <div class="grid2">
         <label>孔廟<select id="pqTemple"></select></label>
-        <label>對應基準<select id="pqStd"></select></label>
-        <label>匾文<input id="pqText" placeholder="例：萬世師表"></label>
+        <label>對應基準（題匾者）<select id="pqStd"></select></label>
+        <label>匾文<input id="pqText" list="pqTexts" placeholder="例：萬世師表"><datalist id="pqTexts"></datalist></label>
         <label>題匾者<input id="pqAuth" placeholder="例：清聖祖（康熙）、蔣中正"></label>
         <label>頒匾、揭匾時間（文字）<input id="pqEra" placeholder="例：民國一百一十四年十一月二十八日揭匾"></label>
         <label>頒匾、揭匾日期（西元）<input id="pqDate" type="date"></label>
@@ -222,6 +223,33 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
   <p class="note">歷代由朝廷、地方官府或藩府設立的孔廟（文廟、學宮、聖堂、鄉校），以及今由政府管理者。按「建立比對資料」會新增一筆空白資料，填入神位後即可比對。韓國另有鄉校約234所、中國各地文廟數以百計，此處只列代表者。</p>
   <div class="tools" id="dirTabs" role="tablist"></div>
   <table class="stack" id="dir"><thead><tr><th>孔廟</th><th>所在地</th><th>設立</th><th></th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band" data-page="hist" hidden><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">孔廟建構史</h2>
+  <p class="note">各孔廟創建、擴建、重修、毀損、遷建的經過，依年代排列。選「全部孔廟」可看各廟交錯的年表。來源標「待查證」的條目，還沒以原始文獻核對。</p>
+  <div class="pick"><label>孔廟<select id="hiSel"></select></label><span class="note" id="hiCount"></span></div>
+  <div class="scroll"><table id="hiT"><thead><tr><th>年代</th><th id="hiTh">孔廟</th><th>經過</th><th>出處</th></tr></thead><tbody></tbody></table></div>
+  <div id="hiEdBox" hidden>
+    <h3 style="font-size:18px;margin:26px 0 6px">新增或編輯建構史</h3>
+    <div class="ed">
+      <p class="note" style="margin-top:0">填寫格式：<br>
+      一、西元年寫阿拉伯數字，西元前寫負數，例如魯哀公十七年寫 -478。<br>
+      二、紀年照原紀年寫，例如「清光緒七年」「昭和五年」「民國七十八年」；跨政權時用「／」竝列，例如「清光緒二十一年／明治二十八年」。<br>
+      三、經過寫一句完整的話，句末加句號，例如「大成殿、儀門、崇聖祠完成；秋，首次舉行釋奠典禮。」<br>
+      四、出處寫書名、篇名或機關，例如「《史記・孔子世家》」；未核對原始文獻時加註「待查證」。<br>
+      五、要修改既有條目，點表格中的「修改」。</p>
+      <div class="grid2">
+        <label>孔廟<select id="hiTemple"></select></label>
+        <label>西元年<input id="hiYear" inputmode="numeric" placeholder="例：1881"></label>
+        <label>紀年<input id="hiEra" placeholder="例：清光緒七年"></label>
+        <label>出處<input id="hiSrc" placeholder="例：《史記・孔子世家》"></label>
+      </div>
+      <label style="display:block;margin-top:8px">經過<textarea id="hiEvent" rows="3" placeholder="例：大成殿、儀門、崇聖祠完成；秋，首次舉行釋奠典禮。"></textarea></label>
+      <div class="tools"><button id="hiSave" type="button">儲存（新增）</button><button class="ghost" id="hiCancel" type="button">清空、改爲新增</button><span class="msg" id="hiMsg"></span></div>
+    </div>
+  </div>
+  <p class="note" id="hiHint"></p>
 </div></section>
 
 <section class="band" data-page="account" hidden><div class="wrap">
@@ -308,7 +336,7 @@ let ST;try{ST=JSON.parse(document.getElementById("seed").textContent)}catch(e){S
 try{const loc=localStorage.getItem("kmCmp");if(loc&&!window.__noLocal){const L=JSON.parse(loc);if(L&&L.ts>(ST.ts||0))ST=L}}catch(e){}
 for(const t of ST.temples){if(t.s&&t.s.other!==undefined){if(t.s.other)t.s.xx=[t.s.xx,t.s.other].filter(Boolean).join("、");delete t.s.other}}
 let zone=null,art=null,editId=null,edDirty=false;
-let PLQ=[{"temple_id": "tainan", "std_id": 1, "text": "萬世師表", "author": "清聖祖（康熙）", "cat": "", "era": "康熙二十三年", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "長 478 公分、寬 173 公分、厚 12 公分", "features": "", "note": "", "sort": 1}, {"temple_id": "tainan", "std_id": 2, "text": "生民未有", "author": "清世宗（雍正）", "cat": "", "era": "雍正三年", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "長 265.8 公分、寬 91.3 公分、厚 5.5 公分", "features": "", "note": "《清世宗實錄》雍正三年八月庚午頒發直省孔子廟", "sort": 2}, {"temple_id": "tainan", "std_id": 3, "text": "與天地參", "author": "清高宗（乾隆）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "頒匾年份有乾隆二年、三年兩說", "sort": 3}, {"temple_id": "tainan", "std_id": 4, "text": "聖集大成", "author": "清仁宗（嘉慶）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "頒匾年份有嘉慶元年、四年兩說", "sort": 4}, {"temple_id": "tainan", "std_id": 5, "text": "聖協時中", "author": "清宣宗（道光）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "匾下藏有舊匾，X 光檢測出舊匾文字「天衡保軸」", "note": "2019 年修復時發現", "sort": 5}, {"temple_id": "tainan", "std_id": 6, "text": "德齊幬載", "author": "清文宗（咸豐）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 6}, {"temple_id": "tainan", "std_id": 7, "text": "聖神天縱", "author": "清穆宗（同治）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 7}, {"temple_id": "tainan", "std_id": 8, "text": "斯文在茲", "author": "清德宗（光緒）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 8}, {"temple_id": "tainan", "std_id": 12, "text": "有教無類", "author": "蔣中正", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "匾上鈐「榮典之璽」國璽", "note": "", "sort": 12}, {"temple_id": "tainan", "std_id": 13, "text": "萬世師表", "author": "嚴家淦", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "文字與康熙御匾相同", "sort": 13}, {"temple_id": "tainan", "std_id": 14, "text": "道貫古今", "author": "蔣經國", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 14}, {"temple_id": "tainan", "std_id": 15, "text": "德配天地", "author": "李登輝", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 15}, {"temple_id": "tainan", "std_id": 16, "text": "中和位育", "author": "陳水扁", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 16}, {"temple_id": "tainan", "std_id": 17, "text": "聖德化育", "author": "馬英九", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 17}, {"temple_id": "tainan", "std_id": 18, "text": "德侔道昌", "author": "蔡英文", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 18}, {"temple_id": "tainan", "std_id": 19, "text": "川流敦化", "author": "賴清德", "cat": "", "era": "民國一百一十四年十一月二十八日揭匾", "bestow_date": "2025-11-28", "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "框飾由傳統彩繪保存者廖慶章設計", "note": "", "sort": 19}, {"temple_id": "taipei", "std_id": 12, "text": "有教無類", "author": "蔣中正", "cat": "", "era": "民國三十九年八月", "bestow_date": null, "location": "大成殿", "location_detail": "孔子神龕正上方", "size": "", "features": "黑底金字，鈐「榮典之璽」國璽", "note": "孔子誕辰 2500 年祭孔時敬獻", "sort": 12}, {"temple_id": "qufu", "std_id": 1, "text": "萬世師表", "author": "清聖祖（康熙）", "cat": "", "era": "康熙二十三年", "bestow_date": null, "location": "大成殿", "location_detail": "", "size": "", "features": "", "note": "", "sort": 1}, {"temple_id": "qufu", "std_id": 8, "text": "斯文在茲", "author": "清德宗（光緒）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "", "size": "", "features": "", "note": "", "sort": 8}],STD=[{"id": 1, "ruler": "清聖祖", "era_label": "康熙", "accession_text": "順治十八年正月初九即位", "accession_date": "1661-02-07", "text": "萬世師表", "note": "康熙二十三年祭闕里孔廟後書，命各地孔廟摹刻懸掛", "sort": 1}, {"id": 2, "ruler": "清世宗", "era_label": "雍正", "accession_text": "康熙六十一年十一月二十日即位", "accession_date": "1722-12-27", "text": "生民未有", "note": "《清世宗實錄》：雍正三年八月庚午頒發直省孔子廟", "sort": 2}, {"id": 3, "ruler": "清高宗", "era_label": "乾隆", "accession_text": "雍正十三年九月初三即位", "accession_date": "1735-10-18", "text": "與天地參", "note": "", "sort": 3}, {"id": 4, "ruler": "清仁宗", "era_label": "嘉慶", "accession_text": "嘉慶元年正月初一受禪即位", "accession_date": "1796-02-09", "text": "聖集大成", "note": "", "sort": 4}, {"id": 5, "ruler": "清宣宗", "era_label": "道光", "accession_text": "嘉慶二十五年八月二十七日即位", "accession_date": "1820-10-03", "text": "聖協時中", "note": "", "sort": 5}, {"id": 6, "ruler": "清文宗", "era_label": "咸豐", "accession_text": "道光三十年正月二十六日即位", "accession_date": "1850-03-09", "text": "德齊幬載", "note": "", "sort": 6}, {"id": 7, "ruler": "清穆宗", "era_label": "同治", "accession_text": "咸豐十一年十月初九即位", "accession_date": "1861-11-11", "text": "聖神天縱", "note": "", "sort": 7}, {"id": 8, "ruler": "清德宗", "era_label": "光緒", "accession_text": "光緒元年正月二十日即位", "accession_date": "1875-02-25", "text": "斯文在茲", "note": "", "sort": 8}, {"id": 9, "ruler": "清遜帝溥儀", "era_label": "宣統", "accession_text": "光緒三十四年十一月初九即位", "accession_date": "1908-12-02", "text": "中和位育", "note": "宣統元年頒，南書房代筆；臺灣已割讓，臺灣各廟無此匾", "sort": 9}, {"id": 10, "ruler": "袁世凱", "era_label": "民國", "accession_text": "民國元年三月十日就任臨時大總統", "accession_date": "1912-03-10", "text": "大總統（祭孔）告令", "note": "民國三年祭孔後所書，懸北京孔廟大成殿正門內側上方；非四字匾", "sort": 10}, {"id": 11, "ruler": "黎元洪", "era_label": "民國", "accession_text": "民國五年六月七日繼任大總統", "accession_date": "1916-06-07", "text": "道洽大同", "note": "民國六年懸北京孔廟大成殿正中，取代清帝九匾", "sort": 11}, {"id": 12, "ruler": "蔣中正", "era_label": "民國", "accession_text": "民國三十七年五月二十日就任行憲第一任總統（民國三十九年三月一日復行視事）", "accession_date": "1948-05-20", "text": "有教無類", "note": "", "sort": 12}, {"id": 13, "ruler": "嚴家淦", "era_label": "民國", "accession_text": "民國六十四年四月六日繼任總統", "accession_date": "1975-04-06", "text": "萬世師表", "note": "文字與康熙御匾相同", "sort": 13}, {"id": 14, "ruler": "蔣經國", "era_label": "民國", "accession_text": "民國六十七年五月二十日就任總統", "accession_date": "1978-05-20", "text": "道貫古今", "note": "", "sort": 14}, {"id": 15, "ruler": "李登輝", "era_label": "民國", "accession_text": "民國七十七年一月十三日繼任總統", "accession_date": "1988-01-13", "text": "德配天地", "note": "", "sort": 15}, {"id": 16, "ruler": "陳水扁", "era_label": "民國", "accession_text": "民國八十九年五月二十日就任總統", "accession_date": "2000-05-20", "text": "中和位育", "note": "文字與宣統御匾相同", "sort": 16}, {"id": 17, "ruler": "馬英九", "era_label": "民國", "accession_text": "民國九十七年五月二十日就任總統", "accession_date": "2008-05-20", "text": "聖德化育", "note": "", "sort": 17}, {"id": 18, "ruler": "蔡英文", "era_label": "民國", "accession_text": "民國一百零五年五月二十日就任總統", "accession_date": "2016-05-20", "text": "德侔道昌", "note": "", "sort": 18}, {"id": 19, "ruler": "賴清德", "era_label": "民國", "accession_text": "民國一百一十三年五月二十日就任總統", "accession_date": "2024-05-20", "text": "川流敦化", "note": "", "sort": 19}],plqEditId=null;
+let PLQ=[{"temple_id": "tainan", "std_id": 1, "text": "萬世師表", "author": "清聖祖（康熙）", "cat": "", "era": "康熙二十三年", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "長 478 公分、寬 173 公分、厚 12 公分", "features": "", "note": "", "sort": 1}, {"temple_id": "tainan", "std_id": 2, "text": "生民未有", "author": "清世宗（雍正）", "cat": "", "era": "雍正三年", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "長 265.8 公分、寬 91.3 公分、厚 5.5 公分", "features": "", "note": "《清世宗實錄》雍正三年八月庚午頒發直省孔子廟", "sort": 2}, {"temple_id": "tainan", "std_id": 3, "text": "與天地參", "author": "清高宗（乾隆）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "頒匾年份有乾隆二年、三年兩說", "sort": 3}, {"temple_id": "tainan", "std_id": 4, "text": "聖集大成", "author": "清仁宗（嘉慶）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "頒匾年份有嘉慶元年、四年兩說", "sort": 4}, {"temple_id": "tainan", "std_id": 5, "text": "聖協時中", "author": "清宣宗（道光）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "匾下藏有舊匾，X 光檢測出舊匾文字「天衡保軸」", "note": "2019 年修復時發現", "sort": 5}, {"temple_id": "tainan", "std_id": 6, "text": "德齊幬載", "author": "清文宗（咸豐）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 6}, {"temple_id": "tainan", "std_id": 7, "text": "聖神天縱", "author": "清穆宗（同治）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 7}, {"temple_id": "tainan", "std_id": 8, "text": "斯文在茲", "author": "清德宗（光緒）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 8}, {"temple_id": "tainan", "std_id": 12, "text": "有教無類", "author": "蔣中正", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "匾上鈐「榮典之璽」國璽", "note": "", "sort": 12}, {"temple_id": "tainan", "std_id": 13, "text": "萬世師表", "author": "嚴家淦", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "文字與康熙御匾相同", "sort": 13}, {"temple_id": "tainan", "std_id": 14, "text": "道貫古今", "author": "蔣經國", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 14}, {"temple_id": "tainan", "std_id": 15, "text": "德配天地", "author": "李登輝", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 15}, {"temple_id": "tainan", "std_id": 16, "text": "中和位育", "author": "陳水扁", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 16}, {"temple_id": "tainan", "std_id": 17, "text": "聖德化育", "author": "馬英九", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 17}, {"temple_id": "tainan", "std_id": 18, "text": "德侔道昌", "author": "蔡英文", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "", "note": "", "sort": 18}, {"temple_id": "tainan", "std_id": 19, "text": "川流敦化", "author": "賴清德", "cat": "", "era": "民國一百一十四年十一月二十八日揭匾", "bestow_date": "2025-11-28", "location": "大成殿", "location_detail": "大成殿樑上", "size": "", "features": "框飾由傳統彩繪保存者廖慶章設計", "note": "", "sort": 19}, {"temple_id": "taipei", "std_id": 12, "text": "有教無類", "author": "蔣中正", "cat": "", "era": "民國三十九年八月", "bestow_date": null, "location": "大成殿", "location_detail": "孔子神龕正上方", "size": "", "features": "黑底金字，鈐「榮典之璽」國璽", "note": "孔子誕辰 2500 年祭孔時敬獻", "sort": 12}, {"temple_id": "qufu", "std_id": 1, "text": "萬世師表", "author": "清聖祖（康熙）", "cat": "", "era": "康熙二十三年", "bestow_date": null, "location": "大成殿", "location_detail": "", "size": "", "features": "", "note": "", "sort": 1}, {"temple_id": "qufu", "std_id": 8, "text": "斯文在茲", "author": "清德宗（光緒）", "cat": "", "era": "", "bestow_date": null, "location": "大成殿", "location_detail": "", "size": "", "features": "", "note": "", "sort": 8}],STD=[{"id": 1, "ruler": "清聖祖", "era_label": "康熙", "accession_text": "順治十八年正月初九即位", "accession_date": "1661-02-07", "text": "萬世師表", "note": "康熙二十三年祭闕里孔廟後書，命各地孔廟摹刻懸掛", "sort": 1}, {"id": 2, "ruler": "清世宗", "era_label": "雍正", "accession_text": "康熙六十一年十一月二十日即位", "accession_date": "1722-12-27", "text": "生民未有", "note": "《清世宗實錄》：雍正三年八月庚午頒發直省孔子廟", "sort": 2}, {"id": 3, "ruler": "清高宗", "era_label": "乾隆", "accession_text": "雍正十三年九月初三即位", "accession_date": "1735-10-18", "text": "與天地參", "note": "", "sort": 3}, {"id": 4, "ruler": "清仁宗", "era_label": "嘉慶", "accession_text": "嘉慶元年正月初一受禪即位", "accession_date": "1796-02-09", "text": "聖集大成", "note": "", "sort": 4}, {"id": 5, "ruler": "清宣宗", "era_label": "道光", "accession_text": "嘉慶二十五年八月二十七日即位", "accession_date": "1820-10-03", "text": "聖協時中", "note": "", "sort": 5}, {"id": 6, "ruler": "清文宗", "era_label": "咸豐", "accession_text": "道光三十年正月二十六日即位", "accession_date": "1850-03-09", "text": "德齊幬載", "note": "", "sort": 6}, {"id": 7, "ruler": "清穆宗", "era_label": "同治", "accession_text": "咸豐十一年十月初九即位", "accession_date": "1861-11-11", "text": "聖神天縱", "note": "", "sort": 7}, {"id": 8, "ruler": "清德宗", "era_label": "光緒", "accession_text": "光緒元年正月二十日即位", "accession_date": "1875-02-25", "text": "斯文在茲", "note": "", "sort": 8}, {"id": 9, "ruler": "清遜帝溥儀", "era_label": "宣統", "accession_text": "光緒三十四年十一月初九即位", "accession_date": "1908-12-02", "text": "中和位育", "note": "宣統元年頒，南書房代筆；臺灣已割讓，臺灣各廟無此匾", "sort": 9}, {"id": 10, "ruler": "袁世凱", "era_label": "民國", "accession_text": "民國元年三月十日就任臨時大總統", "accession_date": "1912-03-10", "text": "大總統（祭孔）告令", "note": "民國三年祭孔後所書，懸北京孔廟大成殿正門內側上方；非四字匾", "sort": 10}, {"id": 11, "ruler": "黎元洪", "era_label": "民國", "accession_text": "民國五年六月七日繼任大總統", "accession_date": "1916-06-07", "text": "道洽大同", "note": "民國六年懸北京孔廟大成殿正中，取代清帝九匾", "sort": 11}, {"id": 12, "ruler": "蔣中正", "era_label": "民國", "accession_text": "民國三十七年五月二十日就任行憲第一任總統（民國三十九年三月一日復行視事）", "accession_date": "1948-05-20", "text": "有教無類", "note": "", "sort": 12}, {"id": 13, "ruler": "嚴家淦", "era_label": "民國", "accession_text": "民國六十四年四月六日繼任總統", "accession_date": "1975-04-06", "text": "萬世師表", "note": "文字與康熙御匾相同", "sort": 13}, {"id": 14, "ruler": "蔣經國", "era_label": "民國", "accession_text": "民國六十七年五月二十日就任總統", "accession_date": "1978-05-20", "text": "道貫古今", "note": "", "sort": 14}, {"id": 15, "ruler": "李登輝", "era_label": "民國", "accession_text": "民國七十七年一月十三日繼任總統", "accession_date": "1988-01-13", "text": "德配天地", "note": "", "sort": 15}, {"id": 16, "ruler": "陳水扁", "era_label": "民國", "accession_text": "民國八十九年五月二十日就任總統", "accession_date": "2000-05-20", "text": "中和位育", "note": "文字與宣統御匾相同", "sort": 16}, {"id": 17, "ruler": "馬英九", "era_label": "民國", "accession_text": "民國九十七年五月二十日就任總統", "accession_date": "2008-05-20", "text": "聖德化育", "note": "", "sort": 17}, {"id": 18, "ruler": "蔡英文", "era_label": "民國", "accession_text": "民國一百零五年五月二十日就任總統", "accession_date": "2016-05-20", "text": "德侔道昌", "note": "", "sort": 18}, {"id": 19, "ruler": "賴清德", "era_label": "民國", "accession_text": "民國一百一十三年五月二十日就任總統", "accession_date": "2024-05-20", "text": "川流敦化", "note": "", "sort": 19}],HIST=[{"id": 25, "temple_id": "qufu", "year": -478, "era": "魯哀公十七年", "event": "孔子卒後次年，魯哀公以孔子故宅三間立廟祭祀。", "source": "《史記・孔子世家》"}, {"id": 26, "temple_id": "qufu", "year": 1018, "era": "宋天禧二年", "event": "擴建，正殿後移；孔道輔以舊殿基除地爲壇、環植杏樹，是爲杏壇；建藏書樓（後稱奎文閣）、寢殿。", "source": "曲阜孔廟各建築說明（現地碑記）"}, {"id": 27, "temple_id": "qufu", "year": 1104, "era": "宋崇寧三年", "event": "始建金聲門、玉振門（大成門東西掖門）。", "source": "曲阜孔廟各建築說明"}, {"id": 28, "temple_id": "qufu", "year": 1499, "era": "明弘治十二年", "event": "雷火焚毀大成殿等建築，其後重建，弘治十七年（1504年）竣工。", "source": "《明史》；待查證"}, {"id": 29, "temple_id": "qufu", "year": 1569, "era": "明隆慶三年", "event": "杏壇亭改建爲重簷十字脊，覆黃琉璃瓦。", "source": "曲阜孔廟各建築說明"}, {"id": 30, "temple_id": "qufu", "year": 1592, "era": "明萬曆二十年", "event": "建聖迹殿，存〈聖迹之圖〉石刻 120 幅。", "source": "曲阜孔廟各建築說明"}, {"id": 31, "temple_id": "qufu", "year": 1724, "era": "清雍正二年", "event": "雷火焚毀大成殿、寢殿、兩廡等，世宗命重建；今大成殿爲此次重建之物。", "source": "《清世宗實錄》；待查證"}, {"id": 32, "temple_id": "qufu", "year": 1730, "era": "清雍正八年", "event": "寢殿等重建完成。", "source": "曲阜孔廟各建築說明"}, {"id": 33, "temple_id": "qufu", "year": 1994, "era": "", "event": "與孔林、孔府合稱「三孔」，列入聯合國敎科文組織世界遺產。", "source": "UNESCO 世界遺產名錄"}, {"id": 1, "temple_id": "tainan", "year": 1665, "era": "明永曆十九年", "event": "鄭經採參軍陳永華之議，建先師聖廟，廟旁設國學（明倫堂），爲臺灣第一座孔廟。", "source": "黃啟書〈大正時期臺南孔廟整修之兩位主要人物〉，《成大中文學報》第50期（2015年）"}, {"id": 2, "temple_id": "tainan", "year": 1666, "era": "明永曆二十年", "event": "聖廟、國學約於此年前後落成。", "source": "《全臺首學資料彙編》（成功大學編）"}, {"id": 3, "temple_id": "tainan", "year": 1685, "era": "清康熙二十四年", "event": "臺灣入清後，就明鄭舊廟改爲臺灣府學，增建兩廡、啓聖祠，形成府學規模。", "source": "《全臺首學資料彙編》"}, {"id": 4, "temple_id": "tainan", "year": 1715, "era": "清康熙五十四年", "event": "臺廈道陳璸主持大修，大致奠定府學格局。", "source": "《全臺首學資料彙編》"}, {"id": 5, "temple_id": "tainan", "year": 1777, "era": "清乾隆四十二年", "event": "臺灣知府蔣元樞（任期乾隆四十年至四十三年）捐資重修府學文廟，竝繪圖記錄。", "source": "蔣元樞《重修臺郡各建築圖說》（國立故宮博物院藏）；年份待查證"}, {"id": 6, "temple_id": "tainan", "year": 1895, "era": "清光緒二十一年／明治二十八年", "event": "日軍入臺，孔廟先後充作駐軍、官舍及臺南第一公學校校舍。", "source": "黃啟書〈大正時期臺南孔廟整修之兩位主要人物〉"}, {"id": 7, "temple_id": "tainan", "year": 1917, "era": "大正六年", "event": "臺南廳長枝德二動員官方與地方士紳（許廷光等）募資整修孔廟。", "source": "黃啟書〈大正時期臺南孔廟整修之兩位主要人物〉"}, {"id": 8, "temple_id": "tainan", "year": 2016, "era": "民國一百零五年", "event": "二月六日地震，大成殿出現結構性損傷。", "source": "中央社報導（2018年9月21日）"}, {"id": 9, "temple_id": "tainan", "year": 2018, "era": "民國一百零七年", "event": "九月二十八日祭孔後展開大成殿修復，八方清代御匾卸下移至鄭成功文物館展出。", "source": "中央社報導（2018年9月21日）"}, {"id": 10, "temple_id": "tainan", "year": 2025, "era": "民國一百一十四年", "event": "十一月二十八日，賴清德總統題「川流敦化」匾於大成殿揭匾，爲第十六面元首匾。", "source": "臺南市政府新聞稿（2025年11月28日）"}, {"id": 11, "temple_id": "taipei", "year": 1879, "era": "清光緒五年", "event": "臺北府城動工興築。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 12, "temple_id": "taipei", "year": 1880, "era": "清光緒六年", "event": "知府陳星聚以築城剩餘材料與款項，於城內南門內（今臺北市立大學、北一女一帶）建文武廟，文廟在左、武廟在右，皆坐北朝南。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 13, "temple_id": "taipei", "year": 1881, "era": "清光緒七年", "event": "大成殿、儀門、崇聖祠完成；秋，首次舉行釋奠典禮。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 14, "temple_id": "taipei", "year": 1884, "era": "清光緒十年", "event": "士紳募捐續建禮門、義路、櫺星門、泮池、萬仞宮牆，全廟竣工。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 15, "temple_id": "taipei", "year": 1891, "era": "清光緒十七年", "event": "巡撫邵友濂派員赴福建添購祭器，竝聘禮官、樂師來臺北敎習。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 16, "temple_id": "taipei", "year": 1895, "era": "清光緒二十一年／明治二十八年", "event": "日軍進駐孔廟，牌位多遭毀損，禮器、樂器散失，祭典停止。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 17, "temple_id": "taipei", "year": 1907, "era": "明治四十年", "event": "日人爲建國語學校（今臺北市立大學前身）拆除孔廟，原址建第一高等女學校；另於學校內建小閣，奉祀至聖先師、四配、十二哲牌位。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 18, "temple_id": "taipei", "year": 1917, "era": "大正六年", "event": "一月，瀛社與大正協會會員組織崇聖會，木村匡爲會長、顏雲年與李景盛爲副會長，借大稻埕公學校、龍山寺、保安宮等處祭孔，倡議重建孔廟。", "source": "臺北市孔廟管理委員會解說資料"}, {"id": 19, "temple_id": "taipei", "year": 1927, "era": "昭和二年", "event": "於大龍峒（陳培根捐地）動工重建，由泉州匠師王益順設計主持。", "source": "《聖之時——臺北孔子廟的變遷與傳承》（臺北市孔廟管理委員會）；動工年份待查證"}, {"id": 20, "temple_id": "taipei", "year": 1930, "era": "昭和五年", "event": "大成殿等主體建築落成。", "source": "英文維基百科 Taipei Confucius Temple 條；待以原始文獻查證"}, {"id": 21, "temple_id": "taipei", "year": 1939, "era": "昭和十四年", "event": "全廟工程完成。", "source": "待查證"}, {"id": 22, "temple_id": "taipei", "year": 1972, "era": "民國六十一年", "event": "崇聖會將孔廟捐獻臺北市政府，由市府設管理委員會管理。", "source": "待查證"}, {"id": 23, "temple_id": "taoyuan", "year": 1985, "era": "民國七十四年", "event": "春，地方人士石萬全、簡麒標等倡議興建孔廟（此前祭孔借文昌廟舉行），擇址虎頭山麓。", "source": "桃園市政府孔廟忠烈祠聯合管理所網站"}, {"id": 24, "temple_id": "taoyuan", "year": 1989, "era": "民國七十八年", "event": "落成，爲臺灣官設孔廟中最後興建完成者；大成殿重簷廡殿頂，仿宮殿式建築。", "source": "桃園市政府孔廟忠烈祠聯合管理所網站"}],plqEditId=null,histEditId=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const T=id=>ST.temples.find(t=>t.id===id);
@@ -414,11 +442,11 @@ function renderPeople(){const q=($("pq").value||"").trim();const all=people();
  $("pgrid").innerHTML=L.map(x=>`<button type="button" class="pc" data-k="${esc(x.k)}"><span class="note">${esc(x.c)}</span><b>${esc(x.k)}</b>${LIFE[x.k]?`<span class="note">${esc(LIFE[x.k][0])}${LIFE[x.k][2]&&/少孔子/.test(LIFE[x.k][2])?"・"+esc(LIFE[x.k][2].split("（")[0]):""}</span>`:""}<p>${esc(BIO[x.k]||"（尚無生平摘要，點開可看入祀沿革）")}</p><span>${chips(x.k)}</span></button>`).join("")||'<p class="empty">沒有符合的人物</p>'}
 $("pq").oninput=renderPeople;
 $("pTabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){pcat=b.dataset.c;renderPeople()}});
-const PAGES=["compare","plaques","people","chron","ban","dir","edit","account"];
+const PAGES=["compare","plaques","people","chron","ban","dir","hist","edit","account"];
 function route(){$("sheet").hidden=true;let h=(location.hash||"").slice(1);if(!PAGES.includes(h))h="compare";
  for(const sec of document.querySelectorAll("[data-page]"))sec.hidden=sec.dataset.page!==h;
  for(const a of document.querySelectorAll(".nav a"))a.classList.toggle("on",a.dataset.p===h);
- if(h==="people")renderPeople();if(h==="plaques")renderPlq();window.scrollTo(0,0)}
+ if(h==="people")renderPeople();if(h==="plaques")renderPlq();if(h==="hist")renderHist();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 const DIR={"臺灣":[["臺南孔廟","臺南市中西區","明鄭永曆十九年（1665），全臺首學"],["彰化孔廟","彰化縣彰化市","清雍正四年（1726），彰化縣學；兩廡先儒70人，缺方孝孺、游酢、呂大臨、劉因、趙岐、顏元、李塨"],["澎湖孔廟（文石書院）","澎湖縣馬公市","清乾隆年間，書院奉祀孔子"],["臺北孔廟","臺北市大同區","1930年代士紳倡建，今臺北市政府管理"],["高雄孔廟","高雄市左營區","清康熙二十三年（1684）鳳山縣學；1970年代遷建"],["臺中孔廟","臺中市北區","1976年落成，市府興建"],["嘉義孔廟","嘉義市東區","清諸羅縣學舊脈；戰後重建"],["屏東孔廟","屏東縣屏東市","清代舊址，戰後重修"],["新竹孔廟","新竹市東區","清淡水廳學；戰後遷建"],["宜蘭孔廟","宜蘭縣宜蘭市","清噶瑪蘭廳學舊脈；戰後重建"],["旗山孔廟","高雄市旗山區","戰後興建"],["南投孔廟","南投縣南投市","戰後興建"],["桃園孔廟","桃園市桃園區","1989年落成，市府管理"],["苗栗孔廟","苗栗縣苗栗市","戰後興建"]],
 "中國":[["曲阜孔廟","山東省曲阜市","孔子故宅立廟，歷代國家祭祀；世界遺產"],["北京孔廟（國子監）","北京市東城區","元大德年間創建，元明清國家最高學府祭孔處"],["南京夫子廟（江寧府學）","江蘇省南京市","宋代建康府學舊址"],["蘇州文廟","江蘇省蘇州市","北宋范仲淹創建府學"],["上海文廟","上海市黃浦區","元代上海縣學"],["天津文廟","天津市南開區","明代衛學、府學並立"],["正定府文廟","河北省正定縣","五代至明清府學"],["平遙文廟","山西省平遙縣","金代大成殿現存"],["韓城文廟","陝西省韓城市","明清縣學"],["武威文廟","甘肅省武威市","明正統年間創建"],["哈爾濱文廟","黑龍江省哈爾濱市","1929年東北地方政府興建"],["建水文廟","雲南省建水縣","元代臨安路學"],["德陽文廟","四川省德陽市","明代縣學，清代重建"],["富順文廟","四川省自貢市富順縣","北宋縣學"],["安順文廟","貴州省安順市","明代府學"],["番禺學宮","廣東省廣州市","明清番禺縣學"],["泉州府文廟","福建省泉州市","宋代府學"],["福州文廟","福建省福州市","唐代以來府學"]],
@@ -430,17 +458,21 @@ const ymd=s=>s?String(s).slice(0,10):"";
 const dayDiff=(a,b)=>{if(!a||!b)return null;const d=(Date.parse(b)-Date.parse(a))/864e5;return isNaN(d)?null:Math.round(d)};
 const grpOf=s=>s.era_label!=="民國"?"清代":(s.accession_date&&s.accession_date<"1928")?"北京政府":"中華民國";
 const inHall=p=>(p.location||"大成殿").startsWith("大成殿");
+const rulers=()=>{const m=new Map();[...STD].sort((a,b)=>(a.sort||0)-(b.sort||0)||a.id-b.id).forEach(s=>{if(!m.has(s.ruler))m.set(s.ruler,[]);m.get(s.ruler).push(s)});return[...m.values()]};
 function renderPlq(){
  const sel=$("plqSel"),cur=sel.value||ST.a;
  sel.innerHTML=ST.temples.map(t=>`<option value="${esc(t.id)}"${t.id===cur?" selected":""}>${esc(t.name)}</option>`).join("");
  const tid=sel.value,tn=(T(tid)||{}).name||"";$("plqTh").textContent=tn;
  const mine=PLQ.filter(p=>p.temple_id===tid&&inHall(p));
- const S=[...STD].sort((a,b)=>(a.sort||0)-(b.sort||0));let html="",last="",has=0;
- S.forEach((s,i)=>{const g=grpOf(s);if(g!==last){html+=`<tr class="grp"><td colspan="4">${g}</td></tr>`;last=g}
-  const ps=mine.filter(p=>p.std_id===s.id);if(ps.length)has++;
-  html+=`<tr><td class="num">${i+1}</td><td>${esc(s.ruler)}${s.era_label&&s.era_label!=="民國"?`<br><span class="note">${esc(s.era_label)}</span>`:""}</td><td class="nm"><button type="button" class="pn plk" data-sid="${s.id}">${esc(s.text)}</button></td><td>${ps.length?`<span class="st s-same"><span class="dot"></span>有</span><br><span class="note">${esc(ps.map(p=>p.location_detail||p.location||"").filter(Boolean).join("、"))}</span>`:`<span class="st s-miss"><span class="dot"></span>無</span>`}</td></tr>`});
+ let html="",last="",has=0,tot=0;
+ rulers().forEach((ss,i)=>{const s0=ss[0],g=grpOf(s0);if(g!==last){html+=`<tr class="grp"><td colspan="4">${g}</td></tr>`;last=g}
+  const cells=ss.map(s=>{tot++;const ps=mine.filter(p=>p.std_id===s.id);if(ps.length)has++;
+   return{a:`<button type="button" class="pn plk" data-sid="${s.id}">${esc(s.text)}</button>`,
+    b:ps.length?`<span class="st s-same"><span class="dot"></span>有</span>${ps.map(p=>p.location_detail).filter(Boolean).length?`<br><span class="note">${esc(ps.map(p=>p.location_detail).filter(Boolean).join("、"))}</span>`:""}`:`<span class="st s-miss"><span class="dot"></span>無</span>`}});
+  const box=k=>`<div class="pq-row">${cells.map(c=>`<div class="pq-cell">${c[k]}</div>`).join("")}</div>`;
+  html+=`<tr><td class="num">${i+1}</td><td>${esc(s0.ruler)}${s0.era_label&&s0.era_label!=="民國"?`<br><span class="note">${esc(s0.era_label)}</span>`:""}</td><td class="nm">${box("a")}</td><td>${box("b")}</td></tr>`});
  $("plqT").tBodies[0].innerHTML=html;
- $("plqCount").textContent=`${tn}有基準匾 ${has}／${S.length} 面`;
+ $("plqCount").textContent=`${tn}有基準匾 ${has}／${tot} 面`;
  const X=mine.filter(p=>!p.std_id||!STD.some(s=>s.id===p.std_id));
  $("plqX").tBodies[0].innerHTML=X.map(p=>`<tr><td>${esc(p.author||"—")}</td><td class="nm"><button type="button" class="pn plk" data-pid="${esc(p.id||"")}" data-ptxt="${esc(p.text)}">${esc(p.text)}</button></td><td>${esc(p.location_detail||p.location||"")}</td></tr>`).join("")||`<tr><td colspan="3" class="empty">沒有基準外的匾額</td></tr>`;
  renderPlqForm()}
@@ -473,15 +505,16 @@ function renderPlqForm(){const ed=window.__canEdit&&window.__canEdit();$("plqEdB
  if(!ed)return;
  const keepT=$("pqTemple").value||$("plqSel").value,keepS=$("pqStd").value;
  $("pqTemple").innerHTML=ST.temples.map(t=>`<option value="${esc(t.id)}"${t.id===keepT?" selected":""}>${esc(t.name)}</option>`).join("");
+ const ropts=rulers().map(ss=>`<option value="${esc(ss[0].ruler)}">${esc(ss[0].ruler+(ss[0].era_label&&ss[0].era_label!=="民國"?"（"+ss[0].era_label+"）":""))}</option>`).join("");
+ $("pqStd").innerHTML=`<option value="">基準外（自訂）</option>`+ropts;if(keepS)$("pqStd").value=keepS;
  const opts=[...STD].sort((a,b)=>(a.sort||0)-(b.sort||0)).map(s=>`<option value="${s.id}">${esc(s.ruler+(s.era_label&&s.era_label!=="民國"?"（"+s.era_label+"）":""))}：${esc(s.text)}</option>`).join("");
- $("pqStd").innerHTML=`<option value="">基準外（自訂）</option>`+opts;if(keepS)$("pqStd").value=keepS;
  const keepD=$("sdSel").value;$("sdSel").innerHTML=`<option value="">新增一筆基準</option>`+opts;if(keepD)$("sdSel").value=keepD}
 $("plqSel").onchange=renderPlq;
 let dirC="臺灣";
 function renderDir(){$("dirTabs").innerHTML=Object.keys(DIR).map(c=>`<button type="button" role="tab" aria-selected="${c===dirC}" class="${c===dirC?"":"ghost"}" data-c="${c}">${c}（${DIR[c].length}）</button>`).join("");
- $("dir").tBodies[0].innerHTML=DIR[dirC].map((r,i)=>{const has=ST.temples.some(t=>t.name===r[0]);return`<tr><td class="nm">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${has?'<span class="note">已有資料</span>':`<button type="button" class="ghost" data-i="${i}">建立比對資料</button>`}</td></tr>`}).join("")}
+ $("dir").tBodies[0].innerHTML=DIR[dirC].map((r,i)=>{const has=ST.temples.some(t=>t.name===r[0]);return`<tr><td class="nm">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${has?`<button type="button" class="ghost" data-ed="${esc(ST.temples.find(t=>t.name===r[0]).id)}">編輯資料</button>`:`<button type="button" class="ghost" data-i="${i}">建立比對資料</button>`}</td></tr>`}).join("")}
 $("dirTabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){dirC=b.dataset.c;renderDir()}});
-$("dir").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const r=DIR[dirC][+b.dataset.i];const id="t"+Date.now();ST.temples.push({id,name:r[0],src:r[1]+"；"+r[2],s:{}});editId=id;render();renderDir();location.hash="edit";$("msg").textContent="已建立「"+r[0]+"」，填入各區神位後按「儲存」。"});
+$("dir").addEventListener("click",e=>{const be=e.target.closest("[data-ed]");if(be){edDirty=false;editId=be.dataset.ed;location.hash="edit";renderEd();return}const b=e.target.closest("[data-i]");if(!b)return;const r=DIR[dirC][+b.dataset.i];const id="t"+Date.now();ST.temples.push({id,name:r[0],src:r[1]+"；"+r[2],s:{}});editId=id;render();renderDir();location.hash="edit";$("msg").textContent="已建立「"+r[0]+"」，填入各區神位後按「儲存」。"});
 render();route();
 
 /* ===== 共同編輯（Supabase） ===== */
@@ -494,7 +527,7 @@ let me=null,role="anon",busy=false,reloadT=null;
 const canEdit=()=>role==="editor"||role==="admin";window.__canEdit=canEdit;
 const setMsg=(id,t)=>{const el=$(id);if(el)el.textContent=t};
 function applyCloud(d){
- if(Array.isArray(d.plaques))PLQ=d.plaques;if(Array.isArray(d.std))STD=d.std;
+ if(Array.isArray(d.plaques))PLQ=d.plaques;if(Array.isArray(d.std))STD=d.std;if(Array.isArray(d.hist))HIST=d.hist;
  if(d.temples&&d.temples.length){
   const keepA=ST.a,keepB=ST.b;
   ST.temples=d.temples.map(t=>({id:t.id,name:t.name,src:t.src||"",s:Object.fromEntries((d.secs||[]).filter(x=>x.temple_id===t.id).map(x=>[x.sec,(x.names||[]).join("、")]))}));
@@ -513,17 +546,18 @@ function applyCloud(d){
 async function loadCloud(){
  if(!sb){$("syncNote").textContent="目前離線，顯示的是這台裝置上的資料。";return}
  try{
-  const [t,s,p,e,pl,ps]=await Promise.all([
+  const [t,s,p,e,pl,ps,hs]=await Promise.all([
    sb.from("temples").select("id,name,src,sort").order("sort").order("id"),
    sb.from("temple_sections").select("temple_id,sec,names"),
    sb.from("people").select("name,bio,life_years,life_note,life_diff"),
    sb.from("events").select("id,year,era,type,name,reason,source").order("year").order("id"),
    sb.from("plaques").select("id,temple_id,std_id,text,author,cat,era,bestow_date,location,location_detail,size,features,note,sort").order("sort"),
-   sb.from("plaque_std").select("id,ruler,era_label,accession_text,accession_date,text,note,sort").order("sort")]);
+   sb.from("plaque_std").select("id,ruler,era_label,accession_text,accession_date,text,note,sort").order("sort"),
+   sb.from("temple_history").select("id,temple_id,year,era,event,source").order("year").order("id")]);
   if(t.error)throw t.error;
-  const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null};
+  const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null,hist:(hs&&!hs.error&&hs.data)||null};
   try{localStorage.setItem("kmCloud",JSON.stringify(d))}catch(_){}
-  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();
+  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist")renderHist();
   $("syncNote").textContent="已連線，資料爲線上最新版本。"
  }catch(err){$("syncNote").textContent="目前離線，顯示的是上次存在這台裝置的資料。"}
 }
@@ -553,7 +587,7 @@ async function refreshMe(){
  $("acctOut").hidden=!!me;$("acctIn").hidden=!me;
  if(me)$("acWho").textContent=`已登入：${me.email}（${RN[role]||role}）`;
  $("edWho").textContent=me?(canEdit()?`以 ${me.email} 編輯，按「儲存」會存到線上。`:`${me.email} 目前衹有檢視權限，修改衹會存在這台裝置。`):"尚未登入：修改衹會存在這台裝置。要存到線上請先登入。";
- $("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
+ if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist")renderHist();$("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
  if(role==="admin"){renderRoles();const c=await sb.from("people").select("name",{count:"exact",head:true});if(!c.error&&!c.count)$("acSeed").hidden=false}
  if(canEdit())renderLog();if(location.hash==="#plaques")renderPlq()}
 let qTimer=null;
@@ -577,18 +611,19 @@ $("acOut").onclick=async()=>{await sb.auth.signOut();refreshMe()};
 async function renderRoles(){const r=await sb.from("profiles").select("user_id,email,role").order("created_at");if(r.error)return;
  $("roleT").tBodies[0].innerHTML=r.data.map(p=>`<tr><td>${esc(p.email||"")}</td><td><select data-u="${esc(p.user_id)}">${["viewer","editor","admin"].map(x=>`<option value="${x}"${p.role===x?" selected":""}>${{viewer:"檢視者",editor:"編輯者",admin:"管理者"}[x]}</option>`).join("")}</select></td></tr>`).join("")}
 $("roleT").addEventListener("change",async e=>{const s=e.target.closest("select[data-u]");if(!s)return;const r=await sb.from("profiles").update({role:s.value}).eq("user_id",s.dataset.u);setMsg("acMsg2",r.error?"權限更新失敗："+r.error.message:"權限已更新。")});
-const TBN={temples:"孔廟",temple_sections:"神位",people:"人物",events:"年表",plaques:"匾額",plaque_std:"匾額基準"};
+const TBN={temples:"孔廟",temple_sections:"神位",people:"人物",events:"年表",plaques:"匾額",plaque_std:"匾額基準",temple_history:"建構史"};
 const OPN={INSERT:"新增",UPDATE:"修改",DELETE:"刪除"};
 function diffText(l){if(l.tbl==="temple_sections"){const a=(l.before&&l.before.names)||[],b=(l.after&&l.after.names)||[];const ad=b.filter(x=>!a.includes(x)),rm=a.filter(x=>!b.includes(x));
   return (ad.length?"加入："+ad.join("、")+"。":"")+(rm.length?"移除："+rm.join("、")+"。":"")+(!ad.length&&!rm.length?"次序調整。":"")}
  if(l.tbl==="temples")return(l.after&&l.after.name)||(l.before&&l.before.name)||"";
+ if(l.tbl==="temple_history"){const x=l.after||l.before||{};return`${x.temple_id||""} ${x.year||""}：${(x.event||"").slice(0,30)}`}
  if(l.tbl==="plaque_std"){const x=l.after||l.before||{};return`${x.ruler||""}：${x.text||""}`}
  if(l.tbl==="plaques"){const x=l.after||l.before||{};return`${x.temple_id||""}：${x.text||""}（${x.author||""}）`}
  return(l.after&&(l.after.name||""))||(l.before&&(l.before.name||""))||""}
 let LOG=[];
 async function renderLog(){const r=await sb.from("edit_log").select("*").order("id",{ascending:false}).limit(100);if(r.error)return;LOG=r.data;
  $("logT").tBodies[0].innerHTML=LOG.map((l,i)=>`<tr><td style="white-space:nowrap">${esc(new Date(l.at).toLocaleString("zh-TW",{hour12:false}))}</td><td>${esc(l.email||"系統")}</td><td>${esc((TBN[l.tbl]||l.tbl)+OPN[l.op]+"："+l.row_key)}</td><td>${esc(diffText(l))}</td><td>${l.email?`<button type="button" class="ghost" data-rv="${i}">還原</button>`:""}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">還沒有紀錄</td></tr>`}
-const PK={temples:["id"],temple_sections:["temple_id","sec"],people:["name"],events:["id"],plaques:["id"],plaque_std:["id"]};
+const PK={temples:["id"],temple_sections:["temple_id","sec"],people:["name"],events:["id"],plaques:["id"],plaque_std:["id"],temple_history:["id"]};
 $("logT").addEventListener("click",async e=>{const b=e.target.closest("[data-rv]");if(!b)return;const l=LOG[+b.dataset.rv];if(!l)return;
  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="確定還原？";return}
  let r;const strip=o=>{const x={...o};delete x.updated_at;return x};
@@ -605,7 +640,7 @@ $("acSeed").onclick=async()=>{if(role!=="admin")return;setMsg("acMsg2","匯入�
  setMsg("acMsg2","人物與年表已匯入。");$("acSeed").hidden=true;loadCloud()};
 if(sb){
  sb.auth.onAuthStateChange(ev=>{refreshMe();if(ev==="SIGNED_IN"&&__fromLink){location.hash="account"}});
- sb.channel("kongmiao").on("postgres_changes",{event:"*",schema:"public"},p=>{if(["temples","temple_sections","people","events","plaques","plaque_std"].includes(p.table))scheduleReload()}).subscribe();
+ sb.channel("kongmiao").on("postgres_changes",{event:"*",schema:"public"},p=>{if(["temples","temple_sections","people","events","plaques","plaque_std","temple_history"].includes(p.table))scheduleReload()}).subscribe();
  refreshMe();refreshQuota();
 }else $("navAcct").textContent="登入（離線）";
 try{const c=JSON.parse(localStorage.getItem("kmCloud")||"null");if(c){applyCloud(c);render()}}catch(_){}
@@ -615,8 +650,9 @@ window.addEventListener("online",loadCloud);
 const pqF=["pqText","pqAuth","pqEra","pqDate","pqLocD","pqSize","pqFeat","pqNote"];
 function pqClear(){for(const f of pqF)$(f).value="";$("pqStd").value="";plqEditId=null;$("pqSave").textContent="儲存匾額（新增）"}
 $("pqCancel").onclick=()=>{pqClear();setMsg("pqMsg","")};
-$("pqStd").onchange=()=>{const s=STD.find(x=>String(x.id)===$("pqStd").value);if(s){$("pqText").value=s.text;$("pqAuth").value=s.ruler+(s.era_label&&s.era_label!=="民國"?"（"+s.era_label+"）":"")}};
-function pqFill(p){plqEditId=p.id;$("pqTemple").value=p.temple_id;$("pqStd").value=p.std_id||"";$("pqText").value=p.text||"";$("pqAuth").value=p.author||"";$("pqEra").value=p.era||"";$("pqDate").value=ymd(p.bestow_date);$("pqLocD").value=p.location_detail||"";$("pqSize").value=p.size||"";$("pqFeat").value=p.features||"";$("pqNote").value=p.note||"";$("pqSave").textContent="儲存修改";$("sheet").hidden=true;$("plqEdBox").scrollIntoView({behavior:"smooth"})}
+$("pqStd").onchange=()=>{const ss=STD.filter(x=>x.ruler===$("pqStd").value);$("pqTexts").innerHTML=ss.map(s=>`<option value="${esc(s.text)}">`).join("");
+ if(ss.length){const s=ss[0];$("pqAuth").value=s.ruler+(s.era_label&&s.era_label!=="民國"?"（"+s.era_label+"）":"");if(ss.length===1)$("pqText").value=s.text;else{$("pqText").value="";$("pqText").placeholder="可選："+ss.map(s=>s.text).join("、")}}};
+function pqFill(p){plqEditId=p.id;$("pqTemple").value=p.temple_id;{const s=STD.find(x=>x.id===p.std_id);$("pqStd").value=s?s.ruler:"";$("pqStd").onchange();}$("pqText").value=p.text||"";$("pqAuth").value=p.author||"";$("pqEra").value=p.era||"";$("pqDate").value=ymd(p.bestow_date);$("pqLocD").value=p.location_detail||"";$("pqSize").value=p.size||"";$("pqFeat").value=p.features||"";$("pqNote").value=p.note||"";$("pqSave").textContent="儲存修改";$("sheet").hidden=true;$("plqEdBox").scrollIntoView({behavior:"smooth"})}
 $("shB").addEventListener("click",async e=>{const be=e.target.closest("[data-pe]"),bd=e.target.closest("[data-pd]");
  if(be){const p=PLQ.find(x=>String(x.id)===be.dataset.pe);if(p)pqFill(p);return}
  if(bd){if(bd.dataset.c!=="1"){bd.dataset.c="1";bd.textContent="確定刪除？";return}
@@ -624,7 +660,10 @@ $("shB").addEventListener("click",async e=>{const be=e.target.closest("[data-pe]
 $("pqSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("pqMsg","需要登入且有編輯權限。");return}
  const text=$("pqText").value.trim();if(!text){setMsg("pqMsg","請填匾文，或先在「對應基準」選一面匾。");return}
  const d=$("pqDate").value;if(d&&!/^\d{4}-\d{2}-\d{2}$/.test(d)){setMsg("pqMsg","日期格式要是 年-月-日，例如 2025-11-28。");return}
- const sid=$("pqStd").value?+$("pqStd").value:null;
+ const rul=$("pqStd").value;let sid=null;
+ if(rul){const ss=STD.filter(x=>x.ruler===rul);const hit=ss.find(x=>x.text===text);
+  if(hit)sid=hit.id;else{const b=ss[0];const r0=await sb.from("plaque_std").insert({ruler:b.ruler,era_label:b.era_label,accession_text:b.accession_text,accession_date:b.accession_date,text,sort:b.sort,note:""}).select("id").single();
+   if(r0.error){setMsg("pqMsg","新增基準匾文失敗："+r0.error.message);return}sid=r0.data.id;STD.push({...b,id:sid,text,note:""})}}
  const row={temple_id:$("pqTemple").value,std_id:sid,text,author:$("pqAuth").value.trim(),era:$("pqEra").value.trim(),bestow_date:d||null,location:"大成殿",location_detail:$("pqLocD").value.trim(),size:$("pqSize").value.trim(),features:$("pqFeat").value.trim(),note:$("pqNote").value.trim()};
  if(!plqEditId&&sid&&PLQ.some(p=>p.temple_id===row.temple_id&&p.std_id===sid)){setMsg("pqMsg","這座孔廟已經有這面基準匾，請點匾文後按「編輯這面匾」修改。");return}
  setMsg("pqMsg","儲存中……");
@@ -639,6 +678,32 @@ $("sdSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("sdMsg","需要登入�
  const id=$("sdSel").value;setMsg("sdMsg","儲存中……");
  const r=id?await sb.from("plaque_std").update(row).eq("id",+id):await sb.from("plaque_std").insert(row);
  setMsg("sdMsg",r.error?"儲存失敗："+r.error.message:"已存到線上。");if(!r.error)loadCloud()};
+
+function yrTxt(y){return y<0?`西元前${-y}年`:`西元${y}年`}
+function renderHist(){
+ const sel=$("hiSel"),cur=sel.value||"all";
+ sel.innerHTML=`<option value="all">全部孔廟</option>`+ST.temples.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");sel.value=[...sel.options].some(o=>o.value===cur)?cur:"all";
+ const all=sel.value==="all",rows=HIST.filter(x=>all||x.temple_id===sel.value).sort((a,b)=>a.year-b.year||(a.id||0)-(b.id||0));
+ const ed=window.__canEdit&&window.__canEdit();
+ $("hiTh").hidden=!all;
+ $("hiT").tBodies[0].innerHTML=rows.map(x=>`<tr><td class="num" style="white-space:nowrap">${esc(x.era||"")}${x.era?"<br>":""}<span class="note">${yrTxt(x.year)}</span></td>${all?`<td>${esc((T(x.temple_id)||{}).name||x.temple_id)}</td>`:""}<td>${esc(x.event)}</td><td class="note">${esc(x.source||"")}${ed&&x.id?`<br><button type="button" class="ghost" data-he="${x.id}">修改</button> <button type="button" class="ghost" data-hd="${x.id}">刪除</button>`:""}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">這座孔廟還沒有建構史資料</td></tr>`;
+ $("hiCount").textContent=`共 ${rows.length} 條`;
+ $("hiEdBox").hidden=!ed;$("hiHint").textContent=ed?"":"登入並有編輯權限後，最下方會出現新增、編輯建構史的表單。";
+ if(ed){const k=$("hiTemple").value||(all?ST.a:sel.value);$("hiTemple").innerHTML=ST.temples.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");$("hiTemple").value=k}}
+$("hiSel").onchange=renderHist;
+function hiClear(){for(const f of["hiYear","hiEra","hiSrc","hiEvent"])$(f).value="";histEditId=null;$("hiSave").textContent="儲存（新增）"}
+$("hiCancel").onclick=()=>{hiClear();setMsg("hiMsg","")};
+$("hiT").addEventListener("click",async e=>{const be=e.target.closest("[data-he]"),bd=e.target.closest("[data-hd]");
+ if(be){const x=HIST.find(r=>String(r.id)===be.dataset.he);if(!x)return;histEditId=x.id;$("hiTemple").value=x.temple_id;$("hiYear").value=x.year;$("hiEra").value=x.era||"";$("hiSrc").value=x.source||"";$("hiEvent").value=x.event||"";$("hiSave").textContent="儲存修改";$("hiEdBox").scrollIntoView({behavior:"smooth"});return}
+ if(bd){if(bd.dataset.c!=="1"){bd.dataset.c="1";bd.textContent="確定刪除？";return}
+  const r=await sb.from("temple_history").delete().eq("id",+bd.dataset.hd);setMsg("hiMsg",r.error?"刪除失敗："+r.error.message:"已刪除。");loadCloud()}});
+$("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入且有編輯權限。");return}
+ const y=$("hiYear").value.trim();if(!/^-?\d{1,4}$/.test(y)){setMsg("hiMsg","西元年要寫數字，例如 1881；西元前寫負數，例如 -478。");return}
+ const ev=$("hiEvent").value.trim();if(!ev){setMsg("hiMsg","請填寫經過。");return}
+ const row={temple_id:$("hiTemple").value,year:+y,era:$("hiEra").value.trim(),event:ev,source:$("hiSrc").value.trim()};
+ setMsg("hiMsg","儲存中……");
+ const r=histEditId?await sb.from("temple_history").update(row).eq("id",histEditId):await sb.from("temple_history").insert(row);
+ setMsg("hiMsg",r.error?"儲存失敗："+r.error.message:"已存到線上。");if(!r.error){hiClear();loadCloud()}};
 if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 
 }
