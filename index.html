@@ -221,7 +221,7 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
 <section class="band" data-page="edit"><div class="wrap">
   <h2 style="font-size:22px;margin:0 0 6px">編輯資料</h2>
   <p class="note" id="edWho" style="color:var(--red)"></p>
-  <div class="tools" id="edTabs" role="tablist"><button type="button" role="tab" data-et="pos" aria-selected="true">神位</button><button type="button" role="tab" class="ghost" data-et="plq" aria-selected="false">匾額</button><button type="button" role="tab" class="ghost" data-et="hist" aria-selected="false">建構史</button></div>
+  <div class="tools" id="edTabs" role="tablist"><button type="button" role="tab" data-et="pos" aria-selected="true">神位</button><button type="button" role="tab" class="ghost" data-et="plq" aria-selected="false">匾額</button><button type="button" role="tab" class="ghost" data-et="hist" aria-selected="false">建構史</button><button type="button" role="tab" class="ghost" data-et="dir" aria-selected="false">孔廟名錄</button></div>
   <div id="edp-pos">
   <p class="note">每一區一行一位，可照牌位原文輸入（例如「先賢公孫僑」），比對時會自動去掉「先賢、先儒」等稱號並統一異體字。區內次序就是牌位次序；崇聖祠正位請由西至東輸入，左右以參拜者面向神位的角度爲準，畫面會以「正位（中）」「正位（右二）」「正位（最右）」等標示。</p>
   <div class="ed">
@@ -280,6 +280,17 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
       <div class="scroll"><table id="sdT"><thead><tr><th>順序</th><th>題匾者</th><th>年號或民國</th><th>即位、上任（文字）</th><th>即位、上任日期（西元）</th><th>匾文</th><th>備註</th><th></th></tr></thead><tbody></tbody></table></div>
       <div class="tools"><button type="button" id="sdAdd">新增一列</button><button type="button" class="ghost" id="sdSortD">依即位日期重排</button><button type="button" id="sdSave">儲存基準</button><button type="button" class="ghost" id="sdReset">放棄修改</button><span class="msg" id="sdMsg"></span></div>
     </div>
+  </div>
+  </div>
+  <div id="edp-dir" hidden>
+  <p class="note" id="dEdHint"></p>
+  <div id="dEdBox">
+  <div class="pick"><label>地區<select id="dEdReg"></select></label></div>
+  <p class="note">編輯方式：直接在表格裏改字；用 ▲ ▼ 調整同一地區內的順序；改完按「儲存名錄」。<br>
+  填寫格式：一、地區寫「臺灣」「中國」「日本」「韓國」「越南」；寫新的地區名稱，就會多出一個地區分頁；改了地區的列，儲存後移到該地區最後。二、孔廟名稱寫通行名稱，別名放括號，例如「北京孔廟（國子監）」。三、所在地寫到市、區或縣，例如「臺南市中西區」。四、設立寫朝代、年號與西元，例如「明鄭永曆十九年（1665），全臺首學」。</p>
+  <div class="scroll"><table id="dET"><thead><tr><th>順序</th><th>地區</th><th>孔廟名稱</th><th>所在地</th><th>設立</th><th></th></tr></thead><tbody></tbody></table></div>
+  <datalist id="dRegs"></datalist>
+  <div class="tools"><button type="button" id="dAdd">新增一列</button><button type="button" id="dSave">儲存名錄</button><button type="button" class="ghost" id="dReset">放棄修改</button><span class="msg" id="dMsg"></span></div>
   </div>
   </div>
   <div id="edp-hist" hidden>
@@ -434,7 +445,7 @@ function route(){$("sheet").hidden=true;let h=(location.hash||"").slice(1);if(!P
  for(const a of document.querySelectorAll(".nav a"))a.classList.toggle("on",a.dataset.p===h);
  if(h==="people")renderPeople();if(h==="plaques")renderPlq();if(h==="hist"||h==="edit")setTimeout(()=>renderHist(),0);if(h==="edit")setTimeout(()=>renderPlq(),0);window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
-const DIR={"臺灣":[["臺南孔廟","臺南市中西區","明鄭永曆十九年（1665），全臺首學"],["彰化孔廟","彰化縣彰化市","清雍正四年（1726），彰化縣學；兩廡先儒70人，缺方孝孺、游酢、呂大臨、劉因、趙岐、顏元、李塨"],["澎湖孔廟（文石書院）","澎湖縣馬公市","清乾隆年間，書院奉祀孔子"],["臺北孔廟","臺北市大同區","1930年代士紳倡建，今臺北市政府管理"],["高雄孔廟","高雄市左營區","清康熙二十三年（1684）鳳山縣學；1970年代遷建"],["臺中孔廟","臺中市北區","1976年落成，市府興建"],["嘉義孔廟","嘉義市東區","清諸羅縣學舊脈；戰後重建"],["屏東孔廟","屏東縣屏東市","清代舊址，戰後重修"],["新竹孔廟","新竹市東區","清淡水廳學；戰後遷建"],["宜蘭孔廟","宜蘭縣宜蘭市","清噶瑪蘭廳學舊脈；戰後重建"],["旗山孔廟","高雄市旗山區","戰後興建"],["南投孔廟","南投縣南投市","戰後興建"],["桃園孔廟","桃園市桃園區","1989年落成，市府管理"],["苗栗孔廟","苗栗縣苗栗市","戰後興建"]],
+var DIR={"臺灣":[["臺南孔廟","臺南市中西區","明鄭永曆十九年（1665），全臺首學"],["彰化孔廟","彰化縣彰化市","清雍正四年（1726），彰化縣學；兩廡先儒70人，缺方孝孺、游酢、呂大臨、劉因、趙岐、顏元、李塨"],["澎湖孔廟（文石書院）","澎湖縣馬公市","清乾隆年間，書院奉祀孔子"],["臺北孔廟","臺北市大同區","1930年代士紳倡建，今臺北市政府管理"],["高雄孔廟","高雄市左營區","清康熙二十三年（1684）鳳山縣學；1970年代遷建"],["臺中孔廟","臺中市北區","1976年落成，市府興建"],["嘉義孔廟","嘉義市東區","清諸羅縣學舊脈；戰後重建"],["屏東孔廟","屏東縣屏東市","清代舊址，戰後重修"],["新竹孔廟","新竹市東區","清淡水廳學；戰後遷建"],["宜蘭孔廟","宜蘭縣宜蘭市","清噶瑪蘭廳學舊脈；戰後重建"],["旗山孔廟","高雄市旗山區","戰後興建"],["南投孔廟","南投縣南投市","戰後興建"],["桃園孔廟","桃園市桃園區","1989年落成，市府管理"],["苗栗孔廟","苗栗縣苗栗市","戰後興建"]],
 "中國":[["曲阜孔廟","山東省曲阜市","孔子故宅立廟，歷代國家祭祀；世界遺產"],["北京孔廟（國子監）","北京市東城區","元大德年間創建，元明清國家最高學府祭孔處"],["南京夫子廟（江寧府學）","江蘇省南京市","宋代建康府學舊址"],["蘇州文廟","江蘇省蘇州市","北宋范仲淹創建府學"],["上海文廟","上海市黃浦區","元代上海縣學"],["天津文廟","天津市南開區","明代衛學、府學並立"],["正定府文廟","河北省正定縣","五代至明清府學"],["平遙文廟","山西省平遙縣","金代大成殿現存"],["韓城文廟","陝西省韓城市","明清縣學"],["武威文廟","甘肅省武威市","明正統年間創建"],["哈爾濱文廟","黑龍江省哈爾濱市","1929年東北地方政府興建"],["建水文廟","雲南省建水縣","元代臨安路學"],["德陽文廟","四川省德陽市","明代縣學，清代重建"],["富順文廟","四川省自貢市富順縣","北宋縣學"],["安順文廟","貴州省安順市","明代府學"],["番禺學宮","廣東省廣州市","明清番禺縣學"],["泉州府文廟","福建省泉州市","宋代府學"],["福州文廟","福建省福州市","唐代以來府學"]],
 "日本":[["湯島聖堂","東京都文京區","1690年德川幕府遷建，昌平坂學問所"],["足利學校聖廟","栃木縣足利市","1668年大成殿，現存最古"],["閑谷學校聖廟","岡山縣備前市","岡山藩設，1684年大成殿"],["多久聖廟","佐賀縣多久市","1708年多久邑主多久茂文創建"],["水戶弘道館（孔子廟）","茨城縣水戶市","水戶藩藩校"],["會津藩校日新館（大成殿）","福島縣會津若松市","會津藩藩校"],["庄內藩校致道館（聖廟）","山形縣鶴岡市","庄內藩藩校"],["久米至聖廟","沖繩縣那霸市","琉球王府時代設立"]],
 "韓國":[["成均館文廟","首爾特別市鍾路區","朝鮮太祖七年（1398），國家最高學府"],["開城成均館","北韓開城市","高麗時代國學"],["江陵鄉校","江原特別自治道江陵市","朝鮮時代地方官學"],["羅州鄉校","全羅南道羅州市","朝鮮時代地方官學"],["全州鄉校","全北特別自治道全州市","朝鮮時代地方官學"],["慶州鄉校","慶尚北道慶州市","朝鮮時代地方官學"],["長水鄉校","全北特別自治道長水郡","朝鮮時代地方官學"]],
@@ -497,7 +508,7 @@ function renderPlqForm(){const ed=window.__canEdit&&window.__canEdit();$("plqEdB
  renderSd()}
 $("plqSel").onchange=renderPlq;
 let dirC="臺灣";
-function renderDir(){$("dirTabs").innerHTML=Object.keys(DIR).map(c=>`<button type="button" role="tab" aria-selected="${c===dirC}" class="${c===dirC?"":"ghost"}" data-c="${c}">${c}（${DIR[c].length}）</button>`).join("");
+function renderDir(){if(!DIR[dirC])dirC=Object.keys(DIR)[0]||"";$("dirTabs").innerHTML=Object.keys(DIR).map(c=>`<button type="button" role="tab" aria-selected="${c===dirC}" class="${c===dirC?"":"ghost"}" data-c="${c}">${c}（${DIR[c].length}）</button>`).join("");
  $("dir").tBodies[0].innerHTML=DIR[dirC].map((r,i)=>{const has=ST.temples.some(t=>t.name===r[0]);return`<tr><td class="nm">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${has?`<button type="button" class="ghost" data-ed="${esc(ST.temples.find(t=>t.name===r[0]).id)}">編輯資料</button>`:`<button type="button" class="ghost" data-i="${i}">建立比對資料</button>`}</td></tr>`}).join("")}
 $("dirTabs").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){dirC=b.dataset.c;renderDir()}});
 $("dir").addEventListener("click",e=>{const be=e.target.closest("[data-ed]");if(be){edDirty=false;editId=be.dataset.ed;location.hash="edit";renderEd();return}const b=e.target.closest("[data-i]");if(!b)return;const r=DIR[dirC][+b.dataset.i];const id="t"+Date.now();ST.temples.push({id,name:r[0],src:r[1]+"；"+r[2],s:{}});editId=id;render();renderDir();location.hash="edit";$("msg").textContent="已建立「"+r[0]+"」，填入各區神位後按「儲存」。"});
@@ -513,7 +524,7 @@ let me=null,role="anon",busy=false,reloadT=null;
 const canEdit=()=>role==="editor"||role==="admin";window.__canEdit=canEdit;
 const setMsg=(id,t)=>{const el=$(id);if(el)el.textContent=t};
 function applyCloud(d){
- if(Array.isArray(d.plaques))PLQ=d.plaques;if(Array.isArray(d.std))STD=d.std;if(Array.isArray(d.hist))HIST=d.hist;
+ if(Array.isArray(d.plaques))PLQ=d.plaques;if(Array.isArray(d.std))STD=d.std;if(Array.isArray(d.hist))HIST=d.hist;if(Array.isArray(d.dir)){DIRROWS=d.dir;DIR=dirGroup(d.dir)}
  if(d.temples&&d.temples.length){
   const keepA=ST.a,keepB=ST.b;
   ST.temples=d.temples.map(t=>({id:t.id,name:t.name,src:t.src||"",s:Object.fromEntries((d.secs||[]).filter(x=>x.temple_id===t.id).map(x=>[x.sec,(x.names||[]).join("、")]))}));
@@ -532,18 +543,19 @@ function applyCloud(d){
 async function loadCloud(){
  if(!sb){$("syncNote").textContent="目前離線，顯示的是這台裝置上的資料。";return}
  try{
-  const [t,s,p,e,pl,ps,hs]=await Promise.all([
+  const [t,s,p,e,pl,ps,dr,hs]=await Promise.all([
    sb.from("temples").select("id,name,src,sort").order("sort").order("id"),
    sb.from("temple_sections").select("temple_id,sec,names"),
    sb.from("people").select("name,bio,life_years,life_note,life_diff"),
    sb.from("events").select("id,year,era,type,name,reason,source").order("year").order("id"),
    sb.from("plaques").select("id,temple_id,std_id,text,author,cat,era,bestow_date,location,location_detail,size,features,note,sort").order("sort"),
    sb.from("plaque_std").select("id,ruler,era_label,accession_text,accession_date,text,note,sort").order("sort"),
+   sb.from("temple_dir").select("id,region,name,location,founded,sort").order("sort").order("id"),
    sb.from("temple_history").select("id,year,dynasty,era,person,kind,event,sort").order("sort").order("id")]);
   if(t.error)throw t.error;
-  const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null,hist:(hs&&!hs.error&&hs.data)||null};
+  const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null,hist:(hs&&!hs.error&&hs.data)||null,dir:(dr&&!dr.error&&dr.data&&dr.data.length)?dr.data:null};
   try{localStorage.setItem("kmCloud",JSON.stringify(d))}catch(_){}
-  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit")renderPlqForm();
+  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit"){renderPlqForm();renderDEd()}renderDir();
   $("syncNote").textContent="已連線，資料爲線上最新版本。"
  }catch(err){$("syncNote").textContent="目前離線，顯示的是上次存在這台裝置的資料。"}
 }
@@ -573,7 +585,7 @@ async function refreshMe(){
  $("acctOut").hidden=!!me;$("acctIn").hidden=!me;
  if(me)$("acWho").textContent=`已登入：${me.email}（${RN[role]||role}）`;
  $("edWho").textContent=me?(canEdit()?`以 ${me.email} 編輯，按「儲存」會存到線上。`:`${me.email} 目前衹有檢視權限，修改衹會存在這台裝置。`):"尚未登入：修改衹會存在這台裝置。要存到線上請先登入。";
- if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit")renderPlq();$("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
+ if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit"){renderPlq();renderDEd()}$("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
  if(role==="admin"){renderRoles();const c=await sb.from("people").select("name",{count:"exact",head:true});if(!c.error&&!c.count)$("acSeed").hidden=false}
  if(canEdit())renderLog();if(location.hash==="#plaques")renderPlq()}
 let qTimer=null;
@@ -597,11 +609,12 @@ $("acOut").onclick=async()=>{await sb.auth.signOut();refreshMe()};
 async function renderRoles(){const r=await sb.from("profiles").select("user_id,email,role").order("created_at");if(r.error)return;
  $("roleT").tBodies[0].innerHTML=r.data.map(p=>`<tr><td>${esc(p.email||"")}</td><td><select data-u="${esc(p.user_id)}">${["viewer","editor","admin"].map(x=>`<option value="${x}"${p.role===x?" selected":""}>${{viewer:"檢視者",editor:"編輯者",admin:"管理者"}[x]}</option>`).join("")}</select></td></tr>`).join("")}
 $("roleT").addEventListener("change",async e=>{const s=e.target.closest("select[data-u]");if(!s)return;const r=await sb.from("profiles").update({role:s.value}).eq("user_id",s.dataset.u);setMsg("acMsg2",r.error?"權限更新失敗："+r.error.message:"權限已更新。")});
-const TBN={temples:"孔廟",temple_sections:"神位",people:"人物",events:"年表",plaques:"匾額",plaque_std:"匾額基準",temple_history:"建構史"};
+const TBN={temples:"孔廟",temple_sections:"神位",people:"人物",events:"年表",plaques:"匾額",plaque_std:"匾額基準",temple_history:"建構史",temple_dir:"孔廟名錄"};
 const OPN={INSERT:"新增",UPDATE:"修改",DELETE:"刪除"};
 function diffText(l){if(l.tbl==="temple_sections"){const a=(l.before&&l.before.names)||[],b=(l.after&&l.after.names)||[];const ad=b.filter(x=>!a.includes(x)),rm=a.filter(x=>!b.includes(x));
   return (ad.length?"加入："+ad.join("、")+"。":"")+(rm.length?"移除："+rm.join("、")+"。":"")+(!ad.length&&!rm.length?"次序調整。":"")}
  if(l.tbl==="temples")return(l.after&&l.after.name)||(l.before&&l.before.name)||"";
+ if(l.tbl==="temple_dir"){const x=l.after||l.before||{};return`${x.region||""}：${x.name||""}`}
  if(l.tbl==="temple_history"){const x=l.after||l.before||{};return`${x.year??""} ${x.person||""}：${(x.event||"").slice(0,30)}`}
  if(l.tbl==="plaque_std"){const x=l.after||l.before||{};return`${x.ruler||""}：${x.text||""}`}
  if(l.tbl==="plaques"){const x=l.after||l.before||{};return`${x.temple_id||""}：${x.text||""}（${x.author||""}）`}
@@ -609,7 +622,7 @@ function diffText(l){if(l.tbl==="temple_sections"){const a=(l.before&&l.before.n
 let LOG=[];
 async function renderLog(){const r=await sb.from("edit_log").select("*").order("id",{ascending:false}).limit(100);if(r.error)return;LOG=r.data;
  $("logT").tBodies[0].innerHTML=LOG.map((l,i)=>`<tr><td style="white-space:nowrap">${esc(new Date(l.at).toLocaleString("zh-TW",{hour12:false}))}</td><td>${esc(l.email||"系統")}</td><td>${esc((TBN[l.tbl]||l.tbl)+OPN[l.op]+"："+l.row_key)}</td><td>${esc(diffText(l))}</td><td>${l.email?`<button type="button" class="ghost" data-rv="${i}">還原</button>`:""}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">還沒有紀錄</td></tr>`}
-const PK={temples:["id"],temple_sections:["temple_id","sec"],people:["name"],events:["id"],plaques:["id"],plaque_std:["id"],temple_history:["id"]};
+const PK={temples:["id"],temple_sections:["temple_id","sec"],people:["name"],events:["id"],plaques:["id"],plaque_std:["id"],temple_history:["id"],temple_dir:["id"]};
 $("logT").addEventListener("click",async e=>{const b=e.target.closest("[data-rv]");if(!b)return;const l=LOG[+b.dataset.rv];if(!l)return;
  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="確定還原？";return}
  let r;const strip=o=>{const x={...o};delete x.updated_at;return x};
@@ -626,7 +639,7 @@ $("acSeed").onclick=async()=>{if(role!=="admin")return;setMsg("acMsg2","匯入�
  setMsg("acMsg2","人物與年表已匯入。");$("acSeed").hidden=true;loadCloud()};
 if(sb){
  sb.auth.onAuthStateChange(ev=>{refreshMe();if(ev==="SIGNED_IN"&&__fromLink){location.hash="account"}});
- sb.channel("kongmiao").on("postgres_changes",{event:"*",schema:"public"},p=>{if(["temples","temple_sections","people","events","plaques","plaque_std","temple_history"].includes(p.table))scheduleReload()}).subscribe();
+ sb.channel("kongmiao").on("postgres_changes",{event:"*",schema:"public"},p=>{if(["temples","temple_sections","people","events","plaques","plaque_std","temple_history","temple_dir"].includes(p.table))scheduleReload()}).subscribe();
  refreshMe();refreshQuota();
 }else $("navAcct").textContent="登入（離線）";
 try{const c=JSON.parse(localStorage.getItem("kmCloud")||"null");if(c){applyCloud(c);render()}}catch(_){}
@@ -740,8 +753,49 @@ $("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入�
   else if(x._ch||x.sort!==sort){const r=await sb.from("temple_history").update(row).eq("id",x.id);if(r.error)err=r.error}}
  hiDirty=false;setMsg("hiMsg",err?"部分儲存失敗："+err.message:"已存到線上。");loadCloud()};
 
+var DIRROWS=null,dWork=null,dDel=[],dDirty=false;
+const REG_ORDER=["臺灣","中國","日本","韓國","越南"];
+function dirGroup(rows){const g={};[...rows].sort((a,b)=>(a.sort||0)-(b.sort||0)||a.id-b.id).forEach(r=>{(g[r.region]=g[r.region]||[]).push([r.name,r.location||"",r.founded||""])});
+ const ks=Object.keys(g).sort((a,b)=>{const ia=REG_ORDER.indexOf(a),ib=REG_ORDER.indexOf(b);return(ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b)});const o={};ks.forEach(k=>o[k]=g[k]);return o}
+function renderDEd(force){
+ const ed=!!(window.__canEdit&&window.__canEdit());$("dEdBox").hidden=!ed;
+ $("dEdHint").textContent=ed?(DIRROWS?"":"目前離線或線上名錄尚未載入，暫時無法編輯。"):"登入並有編輯權限後，纔能編輯孔廟名錄。";
+ if(!ed||!DIRROWS)return;if(dDirty&&!force)return;
+ const sel=$("dEdReg"),cur=sel.value||dirC||REG_ORDER[0],regs=Object.keys(DIR);
+ sel.innerHTML=regs.map(r=>`<option>${esc(r)}</option>`).join("");sel.value=regs.includes(cur)?cur:regs[0];
+ $("dRegs").innerHTML=regs.map(r=>`<option value="${esc(r)}">`).join("");
+ dWork=DIRROWS.filter(r=>r.region===sel.value).sort((a,b)=>(a.sort||0)-(b.sort||0)||a.id-b.id).map(r=>({...r}));dDel=[];dDirty=false;dDraw()}
+function dDraw(){const nw='style="white-space:nowrap"',n=dWork.length;
+ $("dET").tBodies[0].innerHTML=dWork.map((x,i)=>`<tr data-r="${i}">
+ <td ${nw}><button type="button" class="ghost" data-up="${i}" aria-label="上移"${i===0?" disabled":""}>▲</button><button type="button" class="ghost" data-dn="${i}" aria-label="下移"${i===n-1?" disabled":""}>▼</button></td>
+ <td><input data-f="region" list="dRegs" value="${esc(x.region||"")}" style="width:5em" aria-label="地區"></td>
+ <td><input data-f="name" value="${esc(x.name||"")}" style="width:12em" aria-label="孔廟名稱"></td>
+ <td><input data-f="location" value="${esc(x.location||"")}" style="width:10em" aria-label="所在地"></td>
+ <td><textarea data-f="founded" rows="2" style="min-width:16em" aria-label="設立">${esc(x.founded||"")}</textarea></td>
+ <td><button type="button" class="ghost" data-del="${i}" ${nw}>刪除</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">這個地區還沒有資料</td></tr>`}
+$("dEdReg").onchange=()=>{if(dDirty)setMsg("dMsg","已放棄前一個地區未儲存的修改。");else setMsg("dMsg","");dDirty=false;renderDEd(true)};
+const dMark=()=>{dDirty=true;setMsg("dMsg","有未儲存的修改。")};
+$("dET").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;const x=dWork[+tr.dataset.r];x[f]=e.target.value;x._ch=1;dMark()});
+$("dET").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),x=e.target.closest("[data-del]");
+ const sw=(a,b)=>{[dWork[a],dWork[b]]=[dWork[b],dWork[a]];dMark();dDraw();const btn=$("dET").querySelector(`[data-${a<b?"dn":"up"}="${b}"]`);if(btn&&!btn.disabled)btn.focus()};
+ if(u){const i=+u.dataset.up;if(i>0)sw(i,i-1);return}
+ if(d){const i=+d.dataset.dn;if(i<dWork.length-1)sw(i,i+1);return}
+ if(x){const i=+x.dataset.del;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="確定？";return}const r=dWork.splice(i,1)[0];if(r.id)dDel.push(r.id);dMark();dDraw();setMsg("dMsg","已移除一列，按「儲存名錄」纔會生效。")}});
+$("dAdd").onclick=()=>{dWork.push({region:$("dEdReg").value,name:"",location:"",founded:"",_ch:1});dMark();dDraw();const ins=$("dET").querySelectorAll('[data-f="name"]');if(ins.length)ins[ins.length-1].focus()};
+$("dReset").onclick=()=>{dDirty=false;renderDEd(true);setMsg("dMsg","已放棄修改。")};
+$("dSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("dMsg","需要登入且有編輯權限。");return}
+ for(const [i,x] of dWork.entries()){if(!String(x.region||"").trim()||!String(x.name||"").trim()){setMsg("dMsg",`第 ${i+1} 列的地區和孔廟名稱都要填。`);return}}
+ setMsg("dMsg","儲存中……");let err=null;const reg=$("dEdReg").value,maxS=Math.max(0,...DIRROWS.map(r=>r.sort||0));let moved=0;
+ for(const id of dDel){const r=await sb.from("temple_dir").delete().eq("id",id);if(r.error)err=r.error}
+ const base=Math.min(...DIRROWS.filter(r=>r.region===reg).map(r=>r.sort||0),maxS+10);
+ for(const [i,x] of dWork.entries()){const rg=x.region.trim();const sort=rg===reg?base+i:maxS+1000+(++moved);
+  const row={region:rg,name:x.name.trim(),location:(x.location||"").trim(),founded:(x.founded||"").trim(),sort};
+  if(!x.id){const r=await sb.from("temple_dir").insert(row);if(r.error)err=r.error}
+  else if(x._ch||x.sort!==sort){const r=await sb.from("temple_dir").update(row).eq("id",x.id);if(r.error)err=r.error}}
+ dDirty=false;setMsg("dMsg",err?"部分儲存失敗："+err.message:"已存到線上。");loadCloud()};
+
 function showEdTab(t){for(const b of document.querySelectorAll("#edTabs [data-et]")){const on=b.dataset.et===t;b.setAttribute("aria-selected",on);b.classList.toggle("ghost",!on)}
- for(const p of["pos","plq","hist"])$("edp-"+p).hidden=p!==t;if(t==="plq")renderPlq();if(t==="hist")renderHist()}
+ for(const p of["pos","plq","hist","dir"])$("edp-"+p).hidden=p!==t;if(t==="plq")renderPlq();if(t==="hist")renderHist();if(t==="dir")renderDEd()}
 $("edTabs").addEventListener("click",e=>{const b=e.target.closest("[data-et]");if(b)showEdTab(b.dataset.et)});
 if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 
