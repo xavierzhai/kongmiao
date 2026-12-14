@@ -249,7 +249,8 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
   <div id="edp-plq" hidden>
   <p class="note" id="plqEdHint"></p>
   <div id="plqEdBox" hidden>
-    
+    <div class="tools" id="pqModes" role="tablist"><button type="button" role="tab" data-pm="A" aria-selected="true">編輯孔廟匾額</button><button type="button" role="tab" class="ghost" data-pm="B" aria-selected="false">修改基準資訊</button></div>
+    <div id="pqModeA">
     <div class="ed">
       <p class="note" style="margin-top:0">填寫格式：<br>
       一、日期一律用西元「年-月-日」，可直接點選日曆，例如 2025-11-28；衹知道年份時，日期欄空着，寫在「頒匾、揭匾時間（文字）」。<br>
@@ -272,22 +273,13 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
       </div>
       <div class="tools"><button id="pqSave" type="button">儲存匾額</button><button class="ghost" id="pqCancel" type="button">清空、改爲新增</button><span class="msg" id="pqMsg"></span></div>
     </div>
-    <details style="margin-top:14px"><summary>新增或修改基準（元首與匾文）</summary>
-      <div class="ed" style="margin-top:8px">
-        <p class="note" style="margin-top:0">一位元首題過多面匾時，每面匾文各新增一筆。即位、上任日期用西元「年-月-日」。</p>
-        <div class="grid2">
-          <label>選擇基準<select id="sdSel"></select></label>
-          <label>題匾者<input id="sdRuler" placeholder="例：清聖祖、蔣中正"></label>
-          <label>年號或民國<input id="sdEra" placeholder="例：康熙、民國"></label>
-          <label>即位、上任（文字）<input id="sdAccT" placeholder="例：順治十八年正月初九即位"></label>
-          <label>即位、上任日期（西元）<input id="sdAccD" type="date"></label>
-          <label>匾文<input id="sdText" placeholder="例：萬世師表"></label>
-          <label>排序<input id="sdSort" inputmode="numeric" placeholder="例：20"></label>
-          <label>備註<input id="sdNote"></label>
-        </div>
-        <div class="tools"><button id="sdSave" type="button">儲存基準</button><span class="msg" id="sdMsg"></span></div>
-      </div>
-    </details>
+    </div>
+    <div id="pqModeB" hidden>
+      <p class="note">基準是匾額比對頁左側的元首與匾文清單。直接在表格裏改字；用 ▲ ▼ 調整順序（同一位題匾者的幾面匾要排在一起，會竝列顯示）；改完按「儲存基準」。<br>
+      填寫格式：一、題匾者寫廟號或姓名，例如「清聖祖」「蔣中正」。二、年號或民國寫「康熙」「民國」。三、即位、上任寫原紀年，例如「順治十八年正月初九即位」。四、日期用西元，可直接點選日曆。五、一位元首題過多面匾，每面匾文各佔一列。</p>
+      <div class="scroll"><table id="sdT"><thead><tr><th>順序</th><th>題匾者</th><th>年號或民國</th><th>即位、上任（文字）</th><th>即位、上任日期（西元）</th><th>匾文</th><th>備註</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="tools"><button type="button" id="sdAdd">新增一列</button><button type="button" class="ghost" id="sdSortD">依即位日期重排</button><button type="button" id="sdSave">儲存基準</button><button type="button" class="ghost" id="sdReset">放棄修改</button><span class="msg" id="sdMsg"></span></div>
+    </div>
   </div>
   </div>
   <div id="edp-hist" hidden>
@@ -502,7 +494,7 @@ function renderPlqForm(){const ed=window.__canEdit&&window.__canEdit();$("plqEdB
  const ropts=rulers().map(ss=>`<option value="${esc(ss[0].ruler)}">${esc(ss[0].ruler+(ss[0].era_label&&ss[0].era_label!=="民國"?"（"+ss[0].era_label+"）":""))}</option>`).join("");
  $("pqStd").innerHTML=`<option value="">基準外（自訂）</option>`+ropts;if(keepS)$("pqStd").value=keepS;
  const opts=[...STD].sort((a,b)=>(a.sort||0)-(b.sort||0)).map(s=>`<option value="${s.id}">${esc(s.ruler+(s.era_label&&s.era_label!=="民國"?"（"+s.era_label+"）":""))}：${esc(s.text)}</option>`).join("");
- const keepD=$("sdSel").value;$("sdSel").innerHTML=`<option value="">新增一筆基準</option>`+opts;if(keepD)$("sdSel").value=keepD}
+ renderSd()}
 $("plqSel").onchange=renderPlq;
 let dirC="臺灣";
 function renderDir(){$("dirTabs").innerHTML=Object.keys(DIR).map(c=>`<button type="button" role="tab" aria-selected="${c===dirC}" class="${c===dirC?"":"ghost"}" data-c="${c}">${c}（${DIR[c].length}）</button>`).join("");
@@ -663,15 +655,40 @@ $("pqSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("pqMsg","需要登入�
  setMsg("pqMsg","儲存中……");
  const r=plqEditId?await sb.from("plaques").update(row).eq("id",plqEditId):await sb.from("plaques").insert({...row,sort:sid||100});
  setMsg("pqMsg",r.error?"儲存失敗："+r.error.message:"已存到線上。");if(!r.error){pqClear();loadCloud()}};
-$("sdSel").onchange=()=>{const s=STD.find(x=>String(x.id)===$("sdSel").value);
- $("sdRuler").value=s?s.ruler:"";$("sdEra").value=s?s.era_label||"":"";$("sdAccT").value=s?s.accession_text||"":"";$("sdAccD").value=s?ymd(s.accession_date):"";$("sdText").value=s?s.text:"";$("sdSort").value=s?s.sort||"":"";$("sdNote").value=s?s.note||"":""};
+var sdWork=null,sdDel=[],sdDirty=false;
+function renderSd(force){if(sdDirty&&!force)return;sdWork=[...STD].sort((a,b)=>(a.sort||0)-(b.sort||0)||a.id-b.id).map(x=>({...x}));sdDel=[];sdDirty=false;sdDraw()}
+function sdDraw(){const nw='style="white-space:nowrap"',n=sdWork.length;
+ $("sdT").tBodies[0].innerHTML=sdWork.map((x,i)=>`<tr data-r="${i}">
+ <td ${nw}><button type="button" class="ghost" data-up="${i}" aria-label="上移"${i===0?" disabled":""}>▲</button><button type="button" class="ghost" data-dn="${i}" aria-label="下移"${i===n-1?" disabled":""}>▼</button></td>
+ <td><input data-f="ruler" value="${esc(x.ruler||"")}" style="width:7em" aria-label="題匾者"></td>
+ <td><input data-f="era_label" value="${esc(x.era_label||"")}" style="width:5em" aria-label="年號或民國"></td>
+ <td><textarea data-f="accession_text" rows="2" style="min-width:12em" aria-label="即位、上任（文字）">${esc(x.accession_text||"")}</textarea></td>
+ <td><input data-f="accession_date" type="date" value="${esc(ymd(x.accession_date))}" aria-label="即位、上任日期"></td>
+ <td><input data-f="text" value="${esc(x.text||"")}" style="width:9em" aria-label="匾文"></td>
+ <td><textarea data-f="note" rows="2" style="min-width:12em" aria-label="備註">${esc(x.note||"")}</textarea></td>
+ <td><button type="button" class="ghost" data-del="${i}" ${nw}>刪除</button></td></tr>`).join("")||`<tr><td colspan="8" class="empty">沒有基準</td></tr>`}
+const sdMark=()=>{sdDirty=true;setMsg("sdMsg","有未儲存的修改。")};
+$("sdT").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;const x=sdWork[+tr.dataset.r];x[f]=e.target.value;x._ch=1;sdMark()});
+$("sdT").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),x=e.target.closest("[data-del]");
+ const sw=(a,b)=>{[sdWork[a],sdWork[b]]=[sdWork[b],sdWork[a]];sdMark();sdDraw();const btn=$("sdT").querySelector(`[data-${a<b?"dn":"up"}="${b}"]`);if(btn&&!btn.disabled)btn.focus()};
+ if(u){const i=+u.dataset.up;if(i>0)sw(i,i-1);return}
+ if(d){const i=+d.dataset.dn;if(i<sdWork.length-1)sw(i,i+1);return}
+ if(x){const i=+x.dataset.del;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="確定？";setMsg("sdMsg","刪除後，各孔廟對應這面匾的資料會變成「基準外的匾額」。");return}
+  const r=sdWork.splice(i,1)[0];if(r.id)sdDel.push(r.id);sdMark();sdDraw();setMsg("sdMsg","已移除一列，按「儲存基準」纔會生效。")}});
+$("sdAdd").onclick=()=>{sdWork.push({ruler:"",era_label:"民國",accession_text:"",accession_date:"",text:"",note:"",_ch:1});sdMark();sdDraw();const ins=$("sdT").querySelectorAll('[data-f="ruler"]');if(ins.length)ins[ins.length-1].focus()};
+$("sdSortD").onclick=()=>{const k=x=>x.accession_date?Date.parse(x.accession_date):Infinity;sdWork.sort((a,b)=>k(a)-k(b));sdMark();sdDraw();setMsg("sdMsg","已依即位、上任日期重排，按「儲存基準」纔會生效。")};
+$("sdReset").onclick=()=>{renderSd(true);setMsg("sdMsg","已放棄修改。")};
 $("sdSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("sdMsg","需要登入且有編輯權限。");return}
- const ruler=$("sdRuler").value.trim(),text=$("sdText").value.trim();if(!ruler||!text){setMsg("sdMsg","題匾者和匾文都要填。");return}
- const d=$("sdAccD").value,so=parseInt($("sdSort").value,10);
- const row={ruler,era_label:$("sdEra").value.trim(),accession_text:$("sdAccT").value.trim(),accession_date:d||null,text,sort:isNaN(so)?(STD.length+1):so,note:$("sdNote").value.trim()};
- const id=$("sdSel").value;setMsg("sdMsg","儲存中……");
- const r=id?await sb.from("plaque_std").update(row).eq("id",+id):await sb.from("plaque_std").insert(row);
- setMsg("sdMsg",r.error?"儲存失敗："+r.error.message:"已存到線上。");if(!r.error)loadCloud()};
+ for(const [i,x] of sdWork.entries()){if(!String(x.ruler||"").trim()||!String(x.text||"").trim()){setMsg("sdMsg",`第 ${i+1} 列的題匾者和匾文都要填。`);return}
+  if(x.accession_date&&!/^\d{4}-\d{2}-\d{2}$/.test(ymd(x.accession_date))){setMsg("sdMsg",`第 ${i+1} 列的日期格式要是 年-月-日。`);return}}
+ setMsg("sdMsg","儲存中……");let err=null;
+ for(const id of sdDel){const r=await sb.from("plaque_std").delete().eq("id",id);if(r.error)err=r.error}
+ for(const [i,x] of sdWork.entries()){const sort=i+1,row={ruler:x.ruler.trim(),era_label:(x.era_label||"").trim(),accession_text:(x.accession_text||"").trim(),accession_date:ymd(x.accession_date)||null,text:x.text.trim(),note:(x.note||"").trim(),sort};
+  if(!x.id){const r=await sb.from("plaque_std").insert(row);if(r.error)err=r.error}
+  else if(x._ch||x.sort!==sort){const r=await sb.from("plaque_std").update(row).eq("id",x.id);if(r.error)err=r.error}}
+ sdDirty=false;setMsg("sdMsg",err?"部分儲存失敗："+err.message:"已存到線上。");loadCloud()};
+function showPqMode(m){for(const b of document.querySelectorAll("#pqModes [data-pm]")){const on=b.dataset.pm===m;b.setAttribute("aria-selected",on);b.classList.toggle("ghost",!on)}$("pqModeA").hidden=m!=="A";$("pqModeB").hidden=m!=="B";if(m==="B")renderSd()}
+$("pqModes").addEventListener("click",e=>{const b=e.target.closest("[data-pm]");if(b)showPqMode(b.dataset.pm)});
 
 function yrTxt(y){return y===""||y==null||isNaN(y)?"（西元不詳）":y<0?`西元前 ${-y} 年`:`西元 ${y} 年`}
 var HKINDS=["政治","儀制","器物","碑匾","建築"];
