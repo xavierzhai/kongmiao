@@ -379,6 +379,9 @@ render();route();
 
 /* ===== 共同編輯（Supabase） ===== */
 const SB_URL="https://kuqhiwxnoosgqufkbchz.supabase.co",SB_KEY="sb_publishable_9nnZYpVISgNt_bcoaenTeA_8p8n04tE";
+const __fromLink=/access_token=|error_description=/.test(location.hash);
+if(/^#[\w-]+#/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#"+location.hash.replace(/^#[\w-]+#/,""));
+if(__fromLink&&/error_description=/.test(location.hash)){const m=decodeURIComponent((location.hash.match(/error_description=([^&]*)/)||[])[1]||"").replace(/\+/g," ");setTimeout(()=>{location.hash="account";setTimeout(()=>setMsg("acMsg","登入連結無效或已過期（每個連結衹能用一次），請重新寄送。"+(m?"（"+m+"）":"")),50)},0)}
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SB_URL,SB_KEY):null;
 let me=null,role="anon",busy=false,reloadT=null;
 const canEdit=()=>role==="editor"||role==="admin";
@@ -446,8 +449,8 @@ async function refreshMe(){
 $("acSend").onclick=async()=>{const em=$("acEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){setMsg("acMsg","請輸入正確的電子郵件。");return}
  if(!sb){setMsg("acMsg","目前離線，無法登入。");return}
  setMsg("acMsg","寄送中……");
- const r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname+"#account"}});
- setMsg("acMsg",r.error?("寄送失敗："+r.error.message):"已寄出，請到信箱點登入連結（可能在垃圾郵件匣）。")};
+ const r=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+ setMsg("acMsg",r.error?(/rate|429/i.test(r.error.message+(r.error.status||""))?"寄信次數已達上限，請一小時後再試。":("寄送失敗："+r.error.message)):"已寄出，請到信箱點登入連結（可能在垃圾郵件匣）。")};
 $("acOut").onclick=async()=>{await sb.auth.signOut();refreshMe()};
 async function renderRoles(){const r=await sb.from("profiles").select("user_id,email,role").order("created_at");if(r.error)return;
  $("roleT").tBodies[0].innerHTML=r.data.map(p=>`<tr><td>${esc(p.email||"")}</td><td><select data-u="${esc(p.user_id)}">${["viewer","editor","admin"].map(x=>`<option value="${x}"${p.role===x?" selected":""}>${{viewer:"檢視者",editor:"編輯者",admin:"管理者"}[x]}</option>`).join("")}</select></td></tr>`).join("")}
@@ -477,7 +480,7 @@ $("acSeed").onclick=async()=>{if(role!=="admin")return;setMsg("acMsg2","匯入�
   const r2=await sb.from("events").insert(er);if(r2.error){setMsg("acMsg2","年表匯入失敗："+r2.error.message);return}}
  setMsg("acMsg2","人物與年表已匯入。");$("acSeed").hidden=true;loadCloud()};
 if(sb){
- sb.auth.onAuthStateChange(()=>{refreshMe()});
+ sb.auth.onAuthStateChange(ev=>{refreshMe();if(ev==="SIGNED_IN"&&__fromLink){location.hash="account"}});
  sb.channel("kongmiao").on("postgres_changes",{event:"*",schema:"public"},p=>{if(["temples","temple_sections","people","events"].includes(p.table))scheduleReload()}).subscribe();
  refreshMe();
 }else $("navAcct").textContent="登入（離線）";
