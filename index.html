@@ -151,11 +151,105 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
   <div class="pick"><label>比對孔廟<select id="plqSel"></select></label><span class="note" id="plqCount"></span></div>
   <div class="scroll"><table id="plqT"><thead><tr><th>序</th><th>題匾者</th><th>匾文</th><th id="plqTh">比對孔廟</th></tr></thead><tbody></tbody></table></div>
   <h3 style="font-size:18px;margin:22px 0 6px">基準外的匾額</h3>
-  <p class="note">比對孔廟大成殿內有、但不在元首基準裏的匾。</p>
+  <p class="note">比對孔廟大成殿內有、但不在元首基準裏的匾。要新增或修改匾額，請到「編輯資料」的「匾額」分頁。</p>
   <div class="scroll"><table id="plqX"><thead><tr><th>題匾者</th><th>匾文</th><th>位置</th></tr></thead><tbody></tbody></table></div>
 
+  
+</div></section>
+
+<section class="band" data-page="people"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">人物生平</h2>
+  <p class="note">生平摘要依《史記》、《孔子家語》、歷代正史本傳等文獻整理；生卒年另列，並註明出處與異說。點卡片可看完整入祀沿革與各廟位置。</p>
+  <div class="tools"><input type="search" id="pq" placeholder="搜尋人名或關鍵字，例如：朱熹、春秋、心學"><span class="note" id="pcount"></span></div>
+  <div id="pTabs" class="tools"></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="band" data-page="chron"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px" id="chronH">入祀・罷祀・復祀年表</h2>
+  <p class="note">依時間排列歷代祀典變動，同一年同一事由者合為一列。依據多為正史禮志所載，年份有異說者已註明。</p>
+  <div class="tools" id="evTabs"></div>
+  <table class="stack" id="evT"><thead><tr><th>年份</th><th>事件</th><th>人物</th><th>原因</th><th>根據</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band" data-page="ban"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px" id="banH">罷祀專區</h2>
+  <p class="note">曾被罷祀、改祀於鄉或移出配享的人物。「已移出」表示至今未恢復，不在孔廟祭祀。</p>
+  <table class="stack" id="banT"><thead><tr><th>人物</th><th>最初入祀</th><th>罷祀／改祀</th><th>原因</th><th>復祀</th><th>現況</th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band" data-page="dir"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">東亞官設孔廟名錄</h2>
+  <p class="note">歷代由朝廷、地方官府或藩府設立的孔廟（文廟、學宮、聖堂、鄉校），以及今由政府管理者。按「建立比對資料」會新增一筆空白資料，填入神位後即可比對。韓國另有鄉校約234所、中國各地文廟數以百計，此處只列代表者。</p>
+  <div class="tools" id="dirTabs" role="tablist"></div>
+  <table class="stack" id="dir"><thead><tr><th>孔廟</th><th>所在地</th><th>設立</th><th></th></tr></thead><tbody></tbody></table>
+</div></section>
+
+<section class="band" data-page="hist" hidden><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">孔廟建構史</h2>
+  <p class="note">孔廟創建、擴建、重修、毀損與相關制度的經過，各地合爲一表，依編年排列。要新增或修改，請到「編輯資料」的「建構史」分頁。</p>
+  <div class="pick"><label>種類<select id="hiKind"></select></label><span class="note" id="hiCount"></span></div>
+  <div class="scroll"><table id="hiT"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" data-page="account" hidden><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">帳號與共同編輯</h2>
+  <div class="ed" id="acctBox">
+    <div id="acctOut">
+      <p class="note">輸入電子郵件，系統會寄一封登入連結到你的信箱，點連結就會登入，不用密碼。登入後如果你有編輯權限，就能在「編輯資料」修改神位，大家看到的會同步更新。</p>
+      <div class="grid2"><label>電子郵件<input id="acEmail" type="email" autocomplete="email" inputmode="email"></label></div>
+      <div class="tools"><button id="acSend" type="button">寄送登入連結</button><span class="msg" id="acMsg"></span></div>
+      <p class="note" id="acQuota" aria-live="polite"></p>
+    </div>
+    <div id="acctIn" hidden>
+      <p id="acWho"></p>
+      <div class="tools"><button class="ghost" id="acOut" type="button">登出</button><button class="ghost" id="acSeed" type="button" hidden>匯入人物與年表初始資料</button><span class="msg" id="acMsg2"></span></div>
+    </div>
+  </div>
+  <div id="adminBox" hidden>
+    <h3 style="font-size:18px;margin:22px 0 6px">成員權限</h3>
+    <p class="note">新成員登入一次後會出現在這裏，預設衹能看。改成「編輯者」後就能修改神位。</p>
+    <div class="scroll"><table class="stack" id="roleT"><thead><tr><th>電子郵件</th><th>權限</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div id="logBox" hidden>
+    <h3 style="font-size:18px;margin:22px 0 6px">修改紀錄</h3>
+    <p class="note">最近 100 筆。按「還原」會把該筆資料改回修改前的樣子（還原本身也會留下一筆紀錄）。</p>
+    <div class="scroll"><table class="stack" id="logT"><thead><tr><th>時間</th><th>誰</th><th>改了甚麼</th><th>內容</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band" data-page="edit"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 6px">編輯資料</h2>
+  <p class="note" id="edWho" style="color:var(--red)"></p>
+  <div class="tools" id="edTabs" role="tablist"><button type="button" role="tab" data-et="pos" aria-selected="true">神位</button><button type="button" role="tab" class="ghost" data-et="plq" aria-selected="false">匾額</button><button type="button" role="tab" class="ghost" data-et="hist" aria-selected="false">建構史</button></div>
+  <div id="edp-pos">
+  <p class="note">每一區一行一位，可照牌位原文輸入（例如「先賢公孫僑」），比對時會自動去掉「先賢、先儒」等稱號並統一異體字。區內次序就是牌位次序；崇聖祠正位請由西至東輸入，左右以參拜者面向神位的角度爲準，畫面會以「正位（中）」「正位（右二）」「正位（最右）」等標示。</p>
+  <div class="ed">
+    <div class="pick" style="margin-bottom:12px">
+      <label>編輯哪一座<select id="selE"></select></label>
+      <button class="ghost" id="newT" type="button">＋ 新增一座</button>
+    </div>
+    <div class="grid2">
+      <label>孔廟名稱<input id="eName"></label>
+      <label>資料來源／備註<input id="eSrc"></label>
+    </div>
+    <div id="eSecs" style="margin-top:12px"></div>
+    <div class="tools">
+      <button id="save" type="button">儲存</button>
+      <button class="ghost" id="del" type="button">刪除這座孔廟</button>
+      <span class="msg" id="msg"></span>
+    </div>
+    <details><summary>匯出或匯入全部資料（JSON）</summary>
+      <textarea id="io" spellcheck="false" style="font-family:monospace;font-size:13px;min-height:160px"></textarea>
+      <div class="tools"><button class="ghost" id="exp" type="button">產生匯出內容並複製</button><button class="ghost" id="imp" type="button">從上方內容匯入</button></div>
+    </details>
+  </div>
+  <p class="note">鄉賢祠、節孝祠是孔廟附設祠，可依各廟實際情形填入（臺北孔廟的弘道祠歸入鄉賢祠）。預載資料：臺南孔廟依使用者整理的神位表；臺北孔廟、桃園孔廟依各廟公布之神位（桃園孔廟的東西廡名稱與臺南、臺北相反，比對時會標為「東西對調」）。</p>
+  </div>
+  <div id="edp-plq" hidden>
+  <p class="note" id="plqEdHint"></p>
   <div id="plqEdBox" hidden>
-    <h3 style="font-size:18px;margin:26px 0 6px">新增或編輯匾額</h3>
+    
     <div class="ed">
       <p class="note" style="margin-top:0">填寫格式：<br>
       一、日期一律用西元「年-月-日」，可直接點選日曆，例如 2025-11-28；衹知道年份時，日期欄空着，寫在「頒匾、揭匾時間（文字）」。<br>
@@ -195,99 +289,14 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
       </div>
     </details>
   </div>
-  <p class="note" id="plqHint"></p>
-</div></section>
-
-<section class="band" data-page="people"><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px">人物生平</h2>
-  <p class="note">生平摘要依《史記》、《孔子家語》、歷代正史本傳等文獻整理；生卒年另列，並註明出處與異說。點卡片可看完整入祀沿革與各廟位置。</p>
-  <div class="tools"><input type="search" id="pq" placeholder="搜尋人名或關鍵字，例如：朱熹、春秋、心學"><span class="note" id="pcount"></span></div>
-  <div id="pTabs" class="tools"></div>
-  <div class="pgrid" id="pgrid"></div>
-</div></section>
-
-<section class="band" data-page="chron"><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px" id="chronH">入祀・罷祀・復祀年表</h2>
-  <p class="note">依時間排列歷代祀典變動，同一年同一事由者合為一列。依據多為正史禮志所載，年份有異說者已註明。</p>
-  <div class="tools" id="evTabs"></div>
-  <table class="stack" id="evT"><thead><tr><th>年份</th><th>事件</th><th>人物</th><th>原因</th><th>根據</th></tr></thead><tbody></tbody></table>
-</div></section>
-
-<section class="band" data-page="ban"><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px" id="banH">罷祀專區</h2>
-  <p class="note">曾被罷祀、改祀於鄉或移出配享的人物。「已移出」表示至今未恢復，不在孔廟祭祀。</p>
-  <table class="stack" id="banT"><thead><tr><th>人物</th><th>最初入祀</th><th>罷祀／改祀</th><th>原因</th><th>復祀</th><th>現況</th></tr></thead><tbody></tbody></table>
-</div></section>
-
-<section class="band" data-page="dir"><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px">東亞官設孔廟名錄</h2>
-  <p class="note">歷代由朝廷、地方官府或藩府設立的孔廟（文廟、學宮、聖堂、鄉校），以及今由政府管理者。按「建立比對資料」會新增一筆空白資料，填入神位後即可比對。韓國另有鄉校約234所、中國各地文廟數以百計，此處只列代表者。</p>
-  <div class="tools" id="dirTabs" role="tablist"></div>
-  <table class="stack" id="dir"><thead><tr><th>孔廟</th><th>所在地</th><th>設立</th><th></th></tr></thead><tbody></tbody></table>
-</div></section>
-
-<section class="band" data-page="hist" hidden><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px">孔廟建構史</h2>
-  <p class="note">孔廟創建、擴建、重修、毀損與相關制度的經過，各地合爲一表，依編年排列。</p>
-  <div class="pick"><label>種類<select id="hiKind"></select></label><span class="note" id="hiCount"></span></div>
-  <p class="note" id="hiFmt" hidden>編輯方式：直接在表格裏改字；用 ▲ ▼ 調整前後順序；改完按「儲存全部」。<br>
+  </div>
+  <div id="edp-hist" hidden>
+  <p class="note" id="hiEdHint"></p>
+  <div id="hiEdBox"><p class="note" id="hiFmt">編輯方式：直接在表格裏改字；用 ▲ ▼ 調整前後順序；改完按「儲存全部」。<br>
   填寫格式：一、朝代寫「西漢」「清」「明鄭」「日治」「日本」等，跨政權用「／」，例如「清／日治」。二、年號寫年號紀年，例如「光緒七年」；不知道就空着，會顯示「年號不詳」；沒有年號寫「無」。三、西元填數字，西元前寫負數，例如 -478；不知道就空着，會顯示「西元不詳」。四、人物寫主事者，例如「漢武帝」「陳星聚」。五、事件寫一句話，事件裏寫明是哪座孔廟。</p>
-  <div class="scroll"><table id="hiT"><thead></thead><tbody></tbody></table></div>
-  <div class="tools" id="hiTools" hidden><button type="button" id="hiAdd">新增一列</button><button type="button" class="ghost" id="hiSortY">依西元年重排</button><button type="button" id="hiSave">儲存全部</button><button type="button" class="ghost" id="hiReset">放棄修改</button><span class="msg" id="hiMsg"></span></div>
-  <p class="note" id="hiHint"></p>
-</div></section>
-
-<section class="band" data-page="account" hidden><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px">帳號與共同編輯</h2>
-  <div class="ed" id="acctBox">
-    <div id="acctOut">
-      <p class="note">輸入電子郵件，系統會寄一封登入連結到你的信箱，點連結就會登入，不用密碼。登入後如果你有編輯權限，就能在「編輯資料」修改神位，大家看到的會同步更新。</p>
-      <div class="grid2"><label>電子郵件<input id="acEmail" type="email" autocomplete="email" inputmode="email"></label></div>
-      <div class="tools"><button id="acSend" type="button">寄送登入連結</button><span class="msg" id="acMsg"></span></div>
-      <p class="note" id="acQuota" aria-live="polite"></p>
-    </div>
-    <div id="acctIn" hidden>
-      <p id="acWho"></p>
-      <div class="tools"><button class="ghost" id="acOut" type="button">登出</button><button class="ghost" id="acSeed" type="button" hidden>匯入人物與年表初始資料</button><span class="msg" id="acMsg2"></span></div>
-    </div>
-  </div>
-  <div id="adminBox" hidden>
-    <h3 style="font-size:18px;margin:22px 0 6px">成員權限</h3>
-    <p class="note">新成員登入一次後會出現在這裏，預設衹能看。改成「編輯者」後就能修改神位。</p>
-    <div class="scroll"><table class="stack" id="roleT"><thead><tr><th>電子郵件</th><th>權限</th></tr></thead><tbody></tbody></table></div>
-  </div>
-  <div id="logBox" hidden>
-    <h3 style="font-size:18px;margin:22px 0 6px">修改紀錄</h3>
-    <p class="note">最近 100 筆。按「還原」會把該筆資料改回修改前的樣子（還原本身也會留下一筆紀錄）。</p>
-    <div class="scroll"><table class="stack" id="logT"><thead><tr><th>時間</th><th>誰</th><th>改了甚麼</th><th>內容</th><th></th></tr></thead><tbody></tbody></table></div>
-  </div>
-</div></section>
-
-<section class="band" data-page="edit"><div class="wrap">
-  <h2 style="font-size:22px;margin:0 0 6px">新增或編輯孔廟</h2>
-  <p class="note" id="edWho" style="color:var(--red)"></p>
-  <p class="note">每一區一行一位，可照牌位原文輸入（例如「先賢公孫僑」），比對時會自動去掉「先賢、先儒」等稱號並統一異體字。區內次序就是牌位次序；崇聖祠正位請由西至東輸入，左右以參拜者面向神位的角度爲準，畫面會以「正位（中）」「正位（右二）」「正位（最右）」等標示。</p>
-  <div class="ed">
-    <div class="pick" style="margin-bottom:12px">
-      <label>編輯哪一座<select id="selE"></select></label>
-      <button class="ghost" id="newT" type="button">＋ 新增一座</button>
-    </div>
-    <div class="grid2">
-      <label>孔廟名稱<input id="eName"></label>
-      <label>資料來源／備註<input id="eSrc"></label>
-    </div>
-    <div id="eSecs" style="margin-top:12px"></div>
-    <div class="tools">
-      <button id="save" type="button">儲存</button>
-      <button class="ghost" id="del" type="button">刪除這座孔廟</button>
-      <span class="msg" id="msg"></span>
-    </div>
-    <details><summary>匯出或匯入全部資料（JSON）</summary>
-      <textarea id="io" spellcheck="false" style="font-family:monospace;font-size:13px;min-height:160px"></textarea>
-      <div class="tools"><button class="ghost" id="exp" type="button">產生匯出內容並複製</button><button class="ghost" id="imp" type="button">從上方內容匯入</button></div>
-    </details>
-  </div>
-  <p class="note">鄉賢祠、節孝祠是孔廟附設祠，可依各廟實際情形填入（臺北孔廟的弘道祠歸入鄉賢祠）。預載資料：臺南孔廟依使用者整理的神位表；臺北孔廟、桃園孔廟依各廟公布之神位（桃園孔廟的東西廡名稱與臺南、臺北相反，比對時會標為「東西對調」）。</p>
+  <div class="scroll"><table id="hiET"><thead></thead><tbody></tbody></table></div>
+  <div class="tools" id="hiTools"><button type="button" id="hiAdd">新增一列</button><button type="button" class="ghost" id="hiSortY">依西元年重排</button><button type="button" id="hiSave">儲存全部</button><button type="button" class="ghost" id="hiReset">放棄修改</button><span class="msg" id="hiMsg"></span></div>
+  </div></div>
 </div></section>
 
 <div id="sheet" hidden><div class="shin" role="dialog" aria-modal="true" aria-labelledby="shT"><button type="button" class="ghost shx" id="shX" aria-label="關閉">✕ 關閉</button><div id="shB"></div></div></div>
@@ -431,7 +440,7 @@ const PAGES=["compare","plaques","people","chron","ban","dir","hist","edit","acc
 function route(){$("sheet").hidden=true;let h=(location.hash||"").slice(1);if(!PAGES.includes(h))h="compare";
  for(const sec of document.querySelectorAll("[data-page]"))sec.hidden=sec.dataset.page!==h;
  for(const a of document.querySelectorAll(".nav a"))a.classList.toggle("on",a.dataset.p===h);
- if(h==="people")renderPeople();if(h==="plaques")renderPlq();if(h==="hist")setTimeout(()=>renderHist(),0);window.scrollTo(0,0)}
+ if(h==="people")renderPeople();if(h==="plaques")renderPlq();if(h==="hist"||h==="edit")setTimeout(()=>renderHist(),0);if(h==="edit")setTimeout(()=>renderPlq(),0);window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 const DIR={"臺灣":[["臺南孔廟","臺南市中西區","明鄭永曆十九年（1665），全臺首學"],["彰化孔廟","彰化縣彰化市","清雍正四年（1726），彰化縣學；兩廡先儒70人，缺方孝孺、游酢、呂大臨、劉因、趙岐、顏元、李塨"],["澎湖孔廟（文石書院）","澎湖縣馬公市","清乾隆年間，書院奉祀孔子"],["臺北孔廟","臺北市大同區","1930年代士紳倡建，今臺北市政府管理"],["高雄孔廟","高雄市左營區","清康熙二十三年（1684）鳳山縣學；1970年代遷建"],["臺中孔廟","臺中市北區","1976年落成，市府興建"],["嘉義孔廟","嘉義市東區","清諸羅縣學舊脈；戰後重建"],["屏東孔廟","屏東縣屏東市","清代舊址，戰後重修"],["新竹孔廟","新竹市東區","清淡水廳學；戰後遷建"],["宜蘭孔廟","宜蘭縣宜蘭市","清噶瑪蘭廳學舊脈；戰後重建"],["旗山孔廟","高雄市旗山區","戰後興建"],["南投孔廟","南投縣南投市","戰後興建"],["桃園孔廟","桃園市桃園區","1989年落成，市府管理"],["苗栗孔廟","苗栗縣苗栗市","戰後興建"]],
 "中國":[["曲阜孔廟","山東省曲阜市","孔子故宅立廟，歷代國家祭祀；世界遺產"],["北京孔廟（國子監）","北京市東城區","元大德年間創建，元明清國家最高學府祭孔處"],["南京夫子廟（江寧府學）","江蘇省南京市","宋代建康府學舊址"],["蘇州文廟","江蘇省蘇州市","北宋范仲淹創建府學"],["上海文廟","上海市黃浦區","元代上海縣學"],["天津文廟","天津市南開區","明代衛學、府學並立"],["正定府文廟","河北省正定縣","五代至明清府學"],["平遙文廟","山西省平遙縣","金代大成殿現存"],["韓城文廟","陝西省韓城市","明清縣學"],["武威文廟","甘肅省武威市","明正統年間創建"],["哈爾濱文廟","黑龍江省哈爾濱市","1929年東北地方政府興建"],["建水文廟","雲南省建水縣","元代臨安路學"],["德陽文廟","四川省德陽市","明代縣學，清代重建"],["富順文廟","四川省自貢市富順縣","北宋縣學"],["安順文廟","貴州省安順市","明代府學"],["番禺學宮","廣東省廣州市","明清番禺縣學"],["泉州府文廟","福建省泉州市","宋代府學"],["福州文廟","福建省福州市","唐代以來府學"]],
@@ -486,7 +495,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".plk");if(!b)ret
  if(b.dataset.sid){const s=STD.find(x=>String(x.id)===b.dataset.sid);const p=PLQ.find(x=>x.temple_id===tid&&inHall(x)&&x.std_id===s.id);plqDetail(s,p)}
  else{const p=PLQ.find(x=>String(x.id||"")===b.dataset.pid&&x.text===b.dataset.ptxt)||PLQ.find(x=>x.temple_id===tid&&x.text===b.dataset.ptxt);plqDetail(null,p)}},true);
 function renderPlqForm(){const ed=window.__canEdit&&window.__canEdit();$("plqEdBox").hidden=!ed;
- $("plqHint").textContent=ed?"":"登入並有編輯權限後，最下方會出現新增、編輯匾額的表單。";
+ $("plqEdHint").textContent=ed?"":"登入並有編輯權限後，纔能新增、編輯匾額。";
  if(!ed)return;
  const keepT=$("pqTemple").value||$("plqSel").value,keepS=$("pqStd").value;
  $("pqTemple").innerHTML=ST.temples.map(t=>`<option value="${esc(t.id)}"${t.id===keepT?" selected":""}>${esc(t.name)}</option>`).join("");
@@ -542,7 +551,7 @@ async function loadCloud(){
   if(t.error)throw t.error;
   const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null,hist:(hs&&!hs.error&&hs.data)||null};
   try{localStorage.setItem("kmCloud",JSON.stringify(d))}catch(_){}
-  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist")renderHist();
+  applyCloud(d);render();if(location.hash==="#people")renderPeople();if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit")renderPlqForm();
   $("syncNote").textContent="已連線，資料爲線上最新版本。"
  }catch(err){$("syncNote").textContent="目前離線，顯示的是上次存在這台裝置的資料。"}
 }
@@ -572,7 +581,7 @@ async function refreshMe(){
  $("acctOut").hidden=!!me;$("acctIn").hidden=!me;
  if(me)$("acWho").textContent=`已登入：${me.email}（${RN[role]||role}）`;
  $("edWho").textContent=me?(canEdit()?`以 ${me.email} 編輯，按「儲存」會存到線上。`:`${me.email} 目前衹有檢視權限，修改衹會存在這台裝置。`):"尚未登入：修改衹會存在這台裝置。要存到線上請先登入。";
- if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist")renderHist();$("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
+ if(location.hash==="#plaques")renderPlq();if(location.hash==="#hist"||location.hash==="#edit")renderHist();if(location.hash==="#edit")renderPlq();$("adminBox").hidden=role!=="admin";$("logBox").hidden=!canEdit();$("acSeed").hidden=true;
  if(role==="admin"){renderRoles();const c=await sb.from("people").select("name",{count:"exact",head:true});if(!c.error&&!c.count)$("acSeed").hidden=false}
  if(canEdit())renderLog();if(location.hash==="#plaques")renderPlq()}
 let qTimer=null;
@@ -637,7 +646,7 @@ function pqClear(){for(const f of pqF)$(f).value="";$("pqStd").value="";plqEditI
 $("pqCancel").onclick=()=>{pqClear();setMsg("pqMsg","")};
 $("pqStd").onchange=()=>{const ss=STD.filter(x=>x.ruler===$("pqStd").value);$("pqTexts").innerHTML=ss.map(s=>`<option value="${esc(s.text)}">`).join("");
  if(ss.length){const s=ss[0];$("pqAuth").value=s.ruler+(s.era_label&&s.era_label!=="民國"?"（"+s.era_label+"）":"");if(ss.length===1)$("pqText").value=s.text;else{$("pqText").value="";$("pqText").placeholder="可選："+ss.map(s=>s.text).join("、")}}};
-function pqFill(p){plqEditId=p.id;$("pqTemple").value=p.temple_id;{const s=STD.find(x=>x.id===p.std_id);$("pqStd").value=s?s.ruler:"";$("pqStd").onchange();}$("pqText").value=p.text||"";$("pqAuth").value=p.author||"";$("pqEra").value=p.era||"";$("pqDate").value=ymd(p.bestow_date);$("pqLocD").value=p.location_detail||"";$("pqSize").value=p.size||"";$("pqFeat").value=p.features||"";$("pqNote").value=p.note||"";$("pqSave").textContent="儲存修改";$("sheet").hidden=true;$("plqEdBox").scrollIntoView({behavior:"smooth"})}
+function pqFill(p){plqEditId=p.id;$("pqTemple").value=p.temple_id;{const s=STD.find(x=>x.id===p.std_id);$("pqStd").value=s?s.ruler:"";$("pqStd").onchange();}$("pqText").value=p.text||"";$("pqAuth").value=p.author||"";$("pqEra").value=p.era||"";$("pqDate").value=ymd(p.bestow_date);$("pqLocD").value=p.location_detail||"";$("pqSize").value=p.size||"";$("pqFeat").value=p.features||"";$("pqNote").value=p.note||"";$("pqSave").textContent="儲存修改";$("sheet").hidden=true;location.hash="edit";setTimeout(()=>showEdTab("plq"),0)}
 $("shB").addEventListener("click",async e=>{const be=e.target.closest("[data-pe]"),bd=e.target.closest("[data-pd]");
  if(be){const p=PLQ.find(x=>String(x.id)===be.dataset.pe);if(p)pqFill(p);return}
  if(bd){if(bd.dataset.c!=="1"){bd.dataset.c="1";bd.textContent="確定刪除？";return}
@@ -672,36 +681,37 @@ function renderHist(force){
  const kf=$("hiKind"),kc=kf.value||"";kf.innerHTML=`<option value="">全部種類</option>`+HKINDS.map(k=>`<option>${k}</option>`).join("");kf.value=kc;
  const ed=!!(window.__canEdit&&window.__canEdit());
  hiWork=[...HIST].sort((a,b)=>(a.sort||0)-(b.sort||0)||(a.id||0)-(b.id||0)).map(x=>({...x}));hiDel=[];hiDirty=false;
- $("hiFmt").hidden=!ed;$("hiTools").hidden=!ed;
- $("hiHint").textContent=ed?"":"登入並有編輯權限後，就能直接在表格裏編輯。";
- hiDraw()}
-function hiDraw(){
- const ed=!!(window.__canEdit&&window.__canEdit()),kf=$("hiKind").value;
- $("hiT").tHead.innerHTML=`<tr>${ed?"<th>順序</th>":""}<th>朝代</th><th>年號</th><th>西元</th><th>人物</th><th>種類</th><th>事件</th>${ed?"<th></th>":""}</tr>`;
+ $("hiEdBox").hidden=!ed;
+ $("hiEdHint").textContent=ed?"":"登入並有編輯權限後，纔能編輯建構史。";
+ hiDraw();hiDrawE()}
+function hiDrawE(){hiDraw(true)}
+function hiDraw(ed){
+ ed=ed===true;const kf=ed?"":$("hiKind").value,tb=ed?$("hiET"):$("hiT");if(!ed&&!tb)return;
+ tb.tHead.innerHTML=`<tr>${ed?"<th>順序</th>":""}<th>朝代</th><th>年號</th><th>西元</th><th>人物</th><th>種類</th><th>事件</th>${ed?"<th></th>":""}</tr>`;
  const rows=hiWork.map((x,i)=>[x,i]).filter(([x])=>!kf||x.kind===kf);
- $("hiCount").textContent=`共 ${rows.length} 條`;
- if(!rows.length){$("hiT").tBodies[0].innerHTML=`<tr><td colspan="8" class="empty">沒有資料</td></tr>`;return}
+ if(!ed)$("hiCount").textContent=`共 ${rows.length} 條`;
+ if(!rows.length){tb.tBodies[0].innerHTML=`<tr><td colspan="8" class="empty">沒有資料</td></tr>`;return}
  const nw='style="white-space:nowrap"';
- $("hiT").tBodies[0].innerHTML=rows.map(([x,i])=>ed?`<tr data-r="${i}">
+ tb.tBodies[0].innerHTML=rows.map(([x,i])=>ed?`<tr data-r="${i}">
  <td ${nw}><button type="button" class="ghost" data-up="${i}" aria-label="上移"${i===0?" disabled":""}>▲</button><button type="button" class="ghost" data-dn="${i}" aria-label="下移"${i===hiWork.length-1?" disabled":""}>▼</button></td>
- <td><input data-f="dynasty" value="${esc(x.dynasty||"")}" style="width:6em" placeholder="西漢" aria-label="朝代"></td>
+ <td><input data-f="dynasty" value="${esc(x.dynasty||"")}" style="width:6em" placeholder="朝代" aria-label="朝代"></td>
  <td><input data-f="era" value="${esc(x.era||"")}" style="width:9em" placeholder="年號不詳" aria-label="年號"></td>
  <td><input data-f="year" value="${esc(x.year??"")}" inputmode="numeric" style="width:5.5em" placeholder="西元不詳" aria-label="西元"></td>
- <td><input data-f="person" value="${esc(x.person||"")}" style="width:7em" placeholder="漢武帝" aria-label="人物"></td>
+ <td><input data-f="person" value="${esc(x.person||"")}" style="width:7em" placeholder="人物" aria-label="人物"></td>
  <td><select data-f="kind" aria-label="種類">${HKINDS.map(k=>`<option${k===x.kind?" selected":""}>${k}</option>`).join("")}</select></td>
  <td><textarea data-f="event" rows="2" style="min-width:18em" aria-label="事件">${esc(x.event||"")}</textarea></td>
  <td><button type="button" class="ghost" data-del="${i}" ${nw}>刪除</button></td></tr>`
  :`<tr><td ${nw}>${esc(x.dynasty||"（朝代不詳）")}</td><td ${nw}>${esc(x.era||"（年號不詳）")}</td><td ${nw}>${yrTxt(x.year)}</td><td ${nw}>${esc(x.person||"")}</td><td ${nw}><span class="tag">${esc(x.kind||"")}</span></td><td>${esc(x.event)}</td></tr>`).join("")}
-$("hiKind").onchange=hiDraw;
-$("hiT").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;const x=hiWork[+tr.dataset.r];x[f]=f==="year"?e.target.value.trim():e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")});
-$("hiT").addEventListener("change",e=>{if(e.target.dataset.f==="kind"){const x=hiWork[+e.target.closest("[data-r]").dataset.r];x.kind=e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")}});
-$("hiT").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),x=e.target.closest("[data-del]");
- const sw=(a,b)=>{[hiWork[a],hiWork[b]]=[hiWork[b],hiWork[a]];hiDirty=true;hiDraw();setMsg("hiMsg","有未儲存的修改。");const btn=$("hiT").querySelector(`[data-${a<b?"dn":"up"}="${b}"]`);if(btn&&!btn.disabled)btn.focus()};
+$("hiKind").onchange=()=>hiDraw();
+$("hiET").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;const x=hiWork[+tr.dataset.r];x[f]=f==="year"?e.target.value.trim():e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")});
+$("hiET").addEventListener("change",e=>{if(e.target.dataset.f==="kind"){const x=hiWork[+e.target.closest("[data-r]").dataset.r];x.kind=e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")}});
+$("hiET").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),x=e.target.closest("[data-del]");
+ const sw=(a,b)=>{[hiWork[a],hiWork[b]]=[hiWork[b],hiWork[a]];hiDirty=true;hiDrawE();setMsg("hiMsg","有未儲存的修改。");const btn=$("hiET").querySelector(`[data-${a<b?"dn":"up"}="${b}"]`);if(btn&&!btn.disabled)btn.focus()};
  if(u){const i=+u.dataset.up;if(i>0)sw(i,i-1);return}
  if(d){const i=+d.dataset.dn;if(i<hiWork.length-1)sw(i,i+1);return}
- if(x){const i=+x.dataset.del;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="確定？";return}const r=hiWork.splice(i,1)[0];if(r.id)hiDel.push(r.id);hiDirty=true;hiDraw();setMsg("hiMsg","已移除一列，按「儲存全部」纔會生效。")}});
-$("hiAdd").onclick=()=>{hiWork.push({dynasty:"",era:"",year:"",person:"",kind:"建築",event:"",_ch:1});hiDirty=true;$("hiKind").value="";hiDraw();const ins=$("hiT").querySelectorAll('[data-f="dynasty"]');if(ins.length)ins[ins.length-1].focus()};
-$("hiSortY").onclick=()=>{const k=x=>x.year===""||x.year==null||isNaN(+x.year)?Infinity:+x.year;hiWork.sort((a,b)=>k(a)-k(b));hiDirty=true;hiDraw();setMsg("hiMsg","已依西元年重排（西元不詳的排在最後），按「儲存全部」纔會生效。")};
+ if(x){const i=+x.dataset.del;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="確定？";return}const r=hiWork.splice(i,1)[0];if(r.id)hiDel.push(r.id);hiDirty=true;hiDrawE();setMsg("hiMsg","已移除一列，按「儲存全部」纔會生效。")}});
+$("hiAdd").onclick=()=>{hiWork.push({dynasty:"",era:"",year:"",person:"",kind:"建築",event:"",_ch:1});hiDirty=true;hiDrawE();const ins=$("hiET").querySelectorAll('[data-f="dynasty"]');if(ins.length)ins[ins.length-1].focus()};
+$("hiSortY").onclick=()=>{const k=x=>x.year===""||x.year==null||isNaN(+x.year)?Infinity:+x.year;hiWork.sort((a,b)=>k(a)-k(b));hiDirty=true;hiDrawE();setMsg("hiMsg","已依西元年重排（西元不詳的排在最後），按「儲存全部」纔會生效。")};
 $("hiReset").onclick=()=>{renderHist(true);setMsg("hiMsg","已放棄修改。")};
 $("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入且有編輯權限。");return}
  for(const [i,x] of hiWork.entries()){const y=String(x.year??"").trim();if(y&&!/^-?\d{1,4}$/.test(y)){setMsg("hiMsg",`第 ${i+1} 列的西元要寫數字，例如 1881；西元前寫負數，例如 -478；不知道就空着。`);return}
@@ -712,6 +722,10 @@ $("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入�
   if(!x.id){const r=await sb.from("temple_history").insert(row);if(r.error)err=r.error}
   else if(x._ch||x.sort!==sort){const r=await sb.from("temple_history").update(row).eq("id",x.id);if(r.error)err=r.error}}
  hiDirty=false;setMsg("hiMsg",err?"部分儲存失敗："+err.message:"已存到線上。");loadCloud()};
+
+function showEdTab(t){for(const b of document.querySelectorAll("#edTabs [data-et]")){const on=b.dataset.et===t;b.setAttribute("aria-selected",on);b.classList.toggle("ghost",!on)}
+ for(const p of["pos","plq","hist"])$("edp-"+p).hidden=p!==t;if(t==="plq")renderPlq();if(t==="hist")renderHist()}
+$("edTabs").addEventListener("click",e=>{const b=e.target.closest("[data-et]");if(b)showEdTab(b.dataset.et)});
 if("serviceWorker" in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 
 }
