@@ -34,6 +34,8 @@ header p{margin:6px 0 0;opacity:.85;font-size:14px}
 .wrap{max-width:1240px;margin:0 auto}
 .pick{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .pick label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.pick label.chk{display:flex;align-items:center;gap:6px;font-size:15px;color:inherit;padding-bottom:6px;cursor:pointer}.pick label.chk input{width:18px;height:18px;margin:0}
+#hiT tr.rs td{background:color-mix(in srgb,var(--ok) 6%,transparent)}
 select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
 select,input,textarea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
 textarea{width:100%;min-height:120px;font-family:"Noto Serif TC",serif;line-height:1.6}
@@ -187,8 +189,8 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
 
 <section class="band" data-page="hist" hidden><div class="wrap">
   <h2 style="font-size:22px;margin:0 0 6px">孔廟建構史</h2>
-  <p class="note">孔廟創建、擴建、重修、毀損與相關制度的經過，各地合爲一表，依編年排列。要新增或修改，請到「編輯資料」的「建構史」分頁。</p>
-  <div class="pick"><label>種類<select id="hiKind"></select></label><span class="note" id="hiCount"></span></div>
+  <p class="note">孔廟創建、擴建、重修、毀損與相關制度的經過，各地合爲一表，依編年排列；儒者入祀、升降、罷祀、復祀的編年也一併列入（取自「入祀・罷祀・復祀年表」）。要新增或修改建構史，請到「編輯資料」的「建構史」分頁。</p>
+  <div class="pick"><label>種類<select id="hiKind"></select></label><label class="chk"><input type="checkbox" id="hiShowRs"> 顯示入祀編年</label><label class="chk"><input type="checkbox" id="hiShowLoc"> 顯示地方孔廟</label><span class="note" id="hiCount"></span></div>
   <div class="scroll"><table id="hiT" class="stack"><thead></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -295,7 +297,7 @@ td.why{font-size:14px;min-width:13em}#banT td.nm{white-space:nowrap}@media(min-w
   </div>
   <div id="edp-hist" hidden>
   <p class="note" id="hiEdHint"></p>
-  <div id="hiEdBox"><p class="note" id="hiFmt">編輯方式：直接在表格裏改字；用 ▲ ▼ 調整前後順序；改完按「儲存全部」。<br>
+  <div id="hiEdBox"><p class="note" id="hiFmt">編輯方式：直接在表格裏改字；用 ▲ ▼ 調整前後順序；改完按「儲存全部」。「地方孔廟」打勾的條目，在建構史頁取消「顯示地方孔廟」時會隱藏。<br>
   填寫格式：一、朝代寫「西漢」「清」「明鄭」「日治」「日本」等，跨政權用「／」，例如「清／日治」。二、年號寫年號紀年，例如「光緒七年」；不知道就空着，會顯示「年號不詳」；沒有年號寫「無」。三、西元填數字，西元前寫負數，例如 -478；不知道就空着，會顯示「西元不詳」。四、人物寫主事者，例如「漢武帝」「陳星聚」。五、事件寫一句話，事件裏寫明是哪座孔廟。</p>
   <div class="scroll"><table id="hiET"><thead></thead><tbody></tbody></table></div>
   <div class="tools" id="hiTools"><button type="button" id="hiAdd">新增一列</button><button type="button" class="ghost" id="hiSortY">依西元年重排</button><button type="button" id="hiSave">儲存全部</button><button type="button" class="ghost" id="hiReset">放棄修改</button><span class="msg" id="hiMsg"></span></div>
@@ -551,7 +553,7 @@ async function loadCloud(){
    sb.from("plaques").select("id,temple_id,std_id,text,author,cat,era,bestow_date,location,location_detail,size,features,note,sort").order("sort"),
    sb.from("plaque_std").select("id,ruler,era_label,accession_text,accession_date,text,note,sort").order("sort"),
    sb.from("temple_dir").select("id,region,name,location,founded,sort").order("sort").order("id"),
-   sb.from("temple_history").select("id,year,dynasty,era,person,kind,event,sort").order("sort").order("id")]);
+   sb.from("temple_history").select("id,year,dynasty,era,person,kind,event,sort,local").order("sort").order("id")]);
   if(t.error)throw t.error;
   const d={temples:t.data,secs:s.data||[],people:p.data||[],events:e.data||[],plaques:(pl&&!pl.error&&pl.data)||null,std:(ps&&!ps.error&&ps.data&&ps.data.length)?ps.data:null,hist:(hs&&!hs.error&&hs.data)||null,dir:(dr&&!dr.error&&dr.data&&dr.data.length)?dr.data:null};
   try{localStorage.setItem("kmCloud",JSON.stringify(d))}catch(_){}
@@ -708,7 +710,7 @@ var HKINDS=["政治","儀制","器物","碑匾","建築"];
 var hiWork=null,hiDel=[],hiDirty=false;
 function renderHist(force){
  if(hiDirty&&!force&&location.hash==="#hist")return;
- const kf=$("hiKind"),kc=kf.value||"";kf.innerHTML=`<option value="">全部種類</option>`+HKINDS.map(k=>`<option>${k}</option>`).join("");kf.value=kc;
+ const kf=$("hiKind"),kc=kf.value||"";kf.innerHTML=`<option value="">全部種類</option>`+HKINDS.map(k=>`<option>${k}</option>`).join("")+`<option>入祀編年</option>`;kf.value=kc;
  const ed=!!(window.__canEdit&&window.__canEdit());
  hiWork=[...HIST].sort((a,b)=>(a.sort||0)-(b.sort||0)||(a.id||0)-(b.id||0)).map(x=>({...x}));hiDel=[];hiDirty=false;
  $("hiEdBox").hidden=!ed;
@@ -717,9 +719,9 @@ function renderHist(force){
 function hiDrawE(){hiDraw(true)}
 function hiDraw(ed){
  ed=ed===true;const kf=ed?"":$("hiKind").value,tb=ed?$("hiET"):$("hiT");if(!ed&&!tb)return;
- tb.tHead.innerHTML=`<tr>${ed?"<th>順序</th>":""}<th>朝代</th><th>年號</th><th>西元</th><th>人物</th><th>種類</th><th>事件</th>${ed?"<th></th>":""}</tr>`;
- const rows=hiWork.map((x,i)=>[x,i]).filter(([x])=>!kf||x.kind===kf);
- if(!ed)$("hiCount").textContent=`共 ${rows.length} 條`;
+ tb.tHead.innerHTML=`<tr>${ed?"<th>順序</th>":""}<th>朝代</th><th>年號</th><th>西元</th><th>人物</th><th>種類</th>${ed?"<th>地方孔廟</th>":""}<th>事件</th>${ed?"<th></th>":""}</tr>`;
+ if(!ed)return hiDrawRead(tb,kf);
+ const rows=hiWork.map((x,i)=>[x,i]);
  if(!rows.length){tb.tBodies[0].innerHTML=`<tr><td colspan="8" class="empty">沒有資料</td></tr>`;return}
  const nw='style="white-space:nowrap"';
  tb.tBodies[0].innerHTML=rows.map(([x,i])=>ed?`<tr data-r="${i}">
@@ -729,18 +731,39 @@ function hiDraw(ed){
  <td><input data-f="year" value="${esc(x.year??"")}" inputmode="numeric" style="width:5.5em" placeholder="西元不詳" aria-label="西元"></td>
  <td><input data-f="person" value="${esc(x.person||"")}" style="width:7em" placeholder="人物" aria-label="人物"></td>
  <td><select data-f="kind" aria-label="種類">${HKINDS.map(k=>`<option${k===x.kind?" selected":""}>${k}</option>`).join("")}</select></td>
+ <td style="text-align:center"><input type="checkbox" data-f="local"${x.local?" checked":""} aria-label="地方孔廟" style="width:18px;height:18px"></td>
  <td><textarea data-f="event" rows="2" style="min-width:18em" aria-label="事件">${esc(x.event||"")}</textarea></td>
  <td><button type="button" class="ghost" data-del="${i}" ${nw}>刪除</button></td></tr>`
  :`<tr><td ${nw}>${esc(x.dynasty||"（朝代不詳）")}</td><td ${nw}>${esc(x.era||"（年號不詳）")}</td><td ${nw}>${yrTxt(x.year)}</td><td ${nw}>${esc(x.person||"")}</td><td ${nw}><span class="tag">${esc(x.kind||"")}</span></td><td>${esc(x.event)}</td></tr>`).join("")}
+const RS_DYN=[["東漢","東漢"],["曹魏","曹魏"],["北宋","北宋"],["南宋","南宋"],["唐","唐"],["元","元"],["明","明"],["清","清"],["民國","中華民國"]];
+const RS_LOCAL=new Set(["陳維英"]);
+function rsRows(){const g=new Map();for(const e of EV){const k=e[0]+"|"+e[1]+"|"+e[2];if(!g.has(k))g.set(k,[]);g.get(k).push(e)}
+ return [...g.values()].map(L=>{const e=L[0],d=RS_DYN.find(([p])=>e[1].startsWith(p));const names=L.map(x=>x[3]);const rs=new Set(L.map(x=>x[4]));
+  return{rs:1,year:e[0]>=9999?null:e[0],dynasty:d?d[1]:"",era:d?e[1].slice(d[0].length):e[1],type:e[2],names,reason:rs.size===1?e[4]:"",local:names.every(n=>RS_LOCAL.has(n))}}).sort((a,b)=>(a.year??9999)-(b.year??9999))}
+function hiDrawRead(tb,kf){
+ const showRs=$("hiShowRs").checked,showLoc=$("hiShowLoc").checked;
+ const hs=hiWork.filter(x=>(showLoc||!x.local)&&(!kf||kf===x.kind));
+ const rs=showRs&&(!kf||kf==="入祀編年")?rsRows().filter(x=>showLoc||!x.local):[];
+ const out=[];let j=0;
+ for(const x of hs){const y=x.year===""||x.year==null||isNaN(+x.year)?null:+x.year;if(y!=null)while(j<rs.length&&rs[j].year!=null&&rs[j].year<y)out.push(rs[j++]);out.push(x)}
+ while(j<rs.length)out.push(rs[j++]);
+ $("hiCount").textContent=`共 ${out.length} 條`+(rs.length?`（其中入祀編年 ${rs.length} 條）`:"");
+ if(!out.length){tb.tBodies[0].innerHTML=`<tr><td colspan="6" class="empty">沒有資料</td></tr>`;return}
+ const nw='style="white-space:nowrap"';
+ tb.tBodies[0].innerHTML=out.map(x=>x.rs?`<tr class="rs"><td ${nw}>${esc(x.dynasty||"（朝代不詳）")}</td><td ${nw}>${esc(x.era||"（年號不詳）")}</td><td ${nw}>${yrTxt(x.year)}</td><td class="nm">${x.names.map(n=>PE[n]&&n!=="孔子弟子"?`<button type="button" class="pn" data-k="${esc(n)}">${esc(n)}</button>`:esc(n)).join("、")}</td><td ${nw}><span class="ev ${ECL[x.type]||""}">${esc(x.type)}</span></td><td>${x.names.length>1?`${esc(x.type)} ${x.names.length} 人`:esc(x.type)}${x.reason?`。${esc(x.reason)}`:""}。</td></tr>`
+ :`<tr><td ${nw}>${esc(x.dynasty||"（朝代不詳）")}</td><td ${nw}>${esc(x.era||"（年號不詳）")}</td><td ${nw}>${yrTxt(x.year)}</td><td ${nw}>${esc(x.person||"")}</td><td ${nw}><span class="tag">${esc(x.kind||"")}</span></td><td>${esc(x.event)}</td></tr>`).join("")}
+(()=>{const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v==="1"}catch(_){return d}};
+ $("hiShowRs").checked=ld("kmHiRs",true);$("hiShowLoc").checked=ld("kmHiLoc",true);
+ for(const [id,k] of [["hiShowRs","kmHiRs"],["hiShowLoc","kmHiLoc"]])$(id).onchange=e=>{try{localStorage.setItem(k,e.target.checked?"1":"0")}catch(_){}hiDraw()}})();
 $("hiKind").onchange=()=>hiDraw();
-$("hiET").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;const x=hiWork[+tr.dataset.r];x[f]=f==="year"?e.target.value.trim():e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")});
-$("hiET").addEventListener("change",e=>{if(e.target.dataset.f==="kind"){const x=hiWork[+e.target.closest("[data-r]").dataset.r];x.kind=e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")}});
+$("hiET").addEventListener("input",e=>{const tr=e.target.closest("[data-r]"),f=e.target.dataset.f;if(!tr||!f)return;if(f==="local")return;const x=hiWork[+tr.dataset.r];x[f]=f==="year"?e.target.value.trim():e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")});
+$("hiET").addEventListener("change",e=>{if(e.target.dataset.f==="local"){const x=hiWork[+e.target.closest("[data-r]").dataset.r];x.local=e.target.checked;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。");return}if(e.target.dataset.f==="kind"){const x=hiWork[+e.target.closest("[data-r]").dataset.r];x.kind=e.target.value;x._ch=1;hiDirty=true;setMsg("hiMsg","有未儲存的修改。")}});
 $("hiET").addEventListener("click",e=>{const u=e.target.closest("[data-up]"),d=e.target.closest("[data-dn]"),x=e.target.closest("[data-del]");
  const sw=(a,b)=>{[hiWork[a],hiWork[b]]=[hiWork[b],hiWork[a]];hiDirty=true;hiDrawE();setMsg("hiMsg","有未儲存的修改。");const btn=$("hiET").querySelector(`[data-${a<b?"dn":"up"}="${b}"]`);if(btn&&!btn.disabled)btn.focus()};
  if(u){const i=+u.dataset.up;if(i>0)sw(i,i-1);return}
  if(d){const i=+d.dataset.dn;if(i<hiWork.length-1)sw(i,i+1);return}
  if(x){const i=+x.dataset.del;if(x.dataset.c!=="1"){x.dataset.c="1";x.textContent="確定？";return}const r=hiWork.splice(i,1)[0];if(r.id)hiDel.push(r.id);hiDirty=true;hiDrawE();setMsg("hiMsg","已移除一列，按「儲存全部」纔會生效。")}});
-$("hiAdd").onclick=()=>{hiWork.push({dynasty:"",era:"",year:"",person:"",kind:"建築",event:"",_ch:1});hiDirty=true;hiDrawE();const ins=$("hiET").querySelectorAll('[data-f="dynasty"]');if(ins.length)ins[ins.length-1].focus()};
+$("hiAdd").onclick=()=>{hiWork.push({dynasty:"",era:"",year:"",person:"",kind:"建築",event:"",local:false,_ch:1});hiDirty=true;hiDrawE();const ins=$("hiET").querySelectorAll('[data-f="dynasty"]');if(ins.length)ins[ins.length-1].focus()};
 $("hiSortY").onclick=()=>{const k=x=>x.year===""||x.year==null||isNaN(+x.year)?Infinity:+x.year;hiWork.sort((a,b)=>k(a)-k(b));hiDirty=true;hiDrawE();setMsg("hiMsg","已依西元年重排（西元不詳的排在最後），按「儲存全部」纔會生效。")};
 $("hiReset").onclick=()=>{renderHist(true);setMsg("hiMsg","已放棄修改。")};
 $("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入且有編輯權限。");return}
@@ -748,7 +771,7 @@ $("hiSave").onclick=async()=>{if(!sb||!canEdit()){setMsg("hiMsg","需要登入�
   if(!String(x.event||"").trim()){setMsg("hiMsg",`第 ${i+1} 列的事件還沒填。`);return}}
  setMsg("hiMsg","儲存中……");let err=null;
  for(const id of hiDel){const r=await sb.from("temple_history").delete().eq("id",id);if(r.error)err=r.error}
- for(const [i,x] of hiWork.entries()){const sort=(i+1)*10,y=String(x.year??"").trim(),row={year:y?+y:null,dynasty:(x.dynasty||"").trim(),era:(x.era||"").trim(),person:(x.person||"").trim(),kind:x.kind,event:x.event.trim(),sort};
+ for(const [i,x] of hiWork.entries()){const sort=(i+1)*10,y=String(x.year??"").trim(),row={year:y?+y:null,dynasty:(x.dynasty||"").trim(),era:(x.era||"").trim(),person:(x.person||"").trim(),kind:x.kind,event:x.event.trim(),local:!!x.local,sort};
   if(!x.id){const r=await sb.from("temple_history").insert(row);if(r.error)err=r.error}
   else if(x._ch||x.sort!==sort){const r=await sb.from("temple_history").update(row).eq("id",x.id);if(r.error)err=r.error}}
  hiDirty=false;setMsg("hiMsg",err?"部分儲存失敗："+err.message:"已存到線上。");loadCloud()};
